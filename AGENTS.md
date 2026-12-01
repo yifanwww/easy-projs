@@ -66,6 +66,6 @@ docs/                 Knowledge base (design docs, exec plans, specs)
 
 ## Practical Notes
 
-- Use Conventional Commits: `<type>(<scope>): <description>`, See `git log --oneline` for examples
+- Use Conventional Commits, subject only: `<type>(<scope>): <description>`. Do not add a body.
   - `docs(skills): ...` when only skill changes
   - `docs(agents): ...` when only AGENTS.md changes
