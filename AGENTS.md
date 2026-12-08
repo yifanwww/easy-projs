@@ -43,7 +43,6 @@ packages/             Reusable libraries (@easy-lib/*)
   types/                Shared TypeScript type definitions
   utils/                General-purpose JS/TS utilities
   utils-browser/        Browser-specific utilities
-  utils-node/           Node.js-specific utilities
   utils-server/         Server-side utilities
   utils-test/           Testing utilities (Jest, Testing Library)
   hooks/                Custom React hooks
@@ -61,7 +60,6 @@ projects/             Standalone applications and scripts
 scripts/              Monorepo-level scripts
 skills/               Agent skill definitions
 templates/            Project templates (server, software)
-docs/                 Knowledge base (design docs, exec plans, specs)
 ```
 
 ## Practical Notes

@@ -33,7 +33,6 @@ projects/   — Standalone applications and internal tooling
 | [`@easy-lib/types`](packages/types)                 | Shared TypeScript type definitions used across the workspace |
 | [`@easy-lib/utils`](packages/utils)                 | General-purpose JavaScript/TypeScript utilities              |
 | [`@easy-lib/utils-browser`](packages/utils-browser) | Browser-specific utility functions                           |
-| [`@easy-lib/utils-node`](packages/utils-node)       | Node.js-specific utility functions                           |
 | [`@easy-lib/utils-server`](packages/utils-server)   | Server-side utility functions                                |
 | [`@easy-lib/utils-test`](packages/utils-test)       | Testing utilities built on top of Jest and Testing Library   |
 
