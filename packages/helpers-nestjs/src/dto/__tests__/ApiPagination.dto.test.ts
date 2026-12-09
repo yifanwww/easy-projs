@@ -1,7 +1,7 @@
 import type { ApiPagination } from '@easy-lib/apis';
-import { describe, expect, it } from '@jest/globals';
 import { plainToInstance } from 'class-transformer';
 import { Validator } from 'class-validator';
+import { describe, expect, it } from 'vitest';
 import { ApiPaginationQueryDto } from '../ApiPagination.dto.js';
 import { dtoFactory } from '../dtoFactory.js';
 

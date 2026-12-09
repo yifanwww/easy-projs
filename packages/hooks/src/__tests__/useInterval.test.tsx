@@ -1,6 +1,6 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { render } from '@testing-library/react';
 import { createRef, forwardRef, useImperativeHandle } from 'react';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vitest } from 'vitest';
 import { useInterval } from '../useInterval.js';
 import { validateHookValueNotChanged } from './helpers.js';
 
@@ -16,11 +16,11 @@ describe(`Test react hook \`${useInterval.name}\``, () => {
   let timesCalled = 0;
 
   beforeAll(() => {
-    jest.useFakeTimers();
+    vitest.useFakeTimers();
   });
 
   afterAll(() => {
-    jest.useRealTimers();
+    vitest.useRealTimers();
   });
 
   afterEach(() => {
@@ -43,10 +43,10 @@ describe(`Test react hook \`${useInterval.name}\``, () => {
     render(<TestComponent />);
     expect(timesCalled).toBe(0);
 
-    jest.advanceTimersByTime(time);
+    vitest.advanceTimersByTime(time);
     expect(timesCalled).toBe(1);
 
-    jest.advanceTimersByTime(time);
+    vitest.advanceTimersByTime(time);
     expect(timesCalled).toBe(2);
   });
 
@@ -56,7 +56,7 @@ describe(`Test react hook \`${useInterval.name}\``, () => {
 
     unmount();
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(0);
   });
 
@@ -64,12 +64,12 @@ describe(`Test react hook \`${useInterval.name}\``, () => {
     const ref = createRef<{ clearInterval: () => void }>();
     render(<TestComponent ref={ref} />);
 
-    jest.advanceTimersByTime(time);
+    vitest.advanceTimersByTime(time);
     expect(timesCalled).toBe(1);
 
     ref.current?.clearInterval();
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(1);
   });
 });

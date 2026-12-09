@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { NamePathHelper } from '../namePath';
 
 describe(`Test static method \`${NamePathHelper.name}.${NamePathHelper['_toArray'].name}\``, () => {

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from '@jest/globals';
+import { afterEach, describe, expect, it } from 'vitest';
 import { createStorageLoader, createStorageRemover, createStorageSaver } from '../helpers.js';
 import type { StorageKey } from '../types.js';
 

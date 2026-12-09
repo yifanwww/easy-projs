@@ -1,4 +1,4 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { describe, expect, it, vitest } from 'vitest';
 import { fetcherFactory } from '../fetcherFactory.js';
 
 describe(`Test fn \`${fetcherFactory.name}\``, () => {
@@ -7,7 +7,7 @@ describe(`Test fn \`${fetcherFactory.name}\``, () => {
 
     let url: string | undefined;
 
-    jest.spyOn(window, 'fetch').mockImplementation((_url) => {
+    vitest.spyOn(window, 'fetch').mockImplementation((_url) => {
       url = _url as string;
       return Promise.resolve(new Response('{}'));
     });
@@ -21,7 +21,7 @@ describe(`Test fn \`${fetcherFactory.name}\``, () => {
 
     let url: string | undefined;
 
-    jest.spyOn(window, 'fetch').mockImplementation((_url) => {
+    vitest.spyOn(window, 'fetch').mockImplementation((_url) => {
       url = _url as string;
       return Promise.resolve(new Response('{}'));
     });

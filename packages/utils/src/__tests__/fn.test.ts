@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { abstractAsyncFn, abstractFn, makeFn, noAsync } from '../fn.js';
 
 describe(`Test fn \`${abstractFn.name}\``, () => {

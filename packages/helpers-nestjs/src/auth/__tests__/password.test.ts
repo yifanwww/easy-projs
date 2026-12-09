@@ -1,10 +1,10 @@
 import crypto from 'node:crypto';
-import { describe, expect, it, jest } from '@jest/globals';
+import { describe, expect, it, vitest } from 'vitest';
 import { hashPassword, verifyPassword } from '../password.js';
 
 describe(`Test fn \`${hashPassword.name}\``, () => {
   it('should return hash password', () => {
-    jest.spyOn(crypto, 'randomBytes').mockImplementation((size) => {
+    vitest.spyOn(crypto, 'randomBytes').mockImplementation((size) => {
       const buffer = Buffer.alloc(size);
       for (let i = 0; i < size; i++) {
         buffer.fill(i, i);
@@ -20,7 +20,7 @@ describe(`Test fn \`${hashPassword.name}\``, () => {
 
 describe(`Test fn \`${verifyPassword.name}\``, () => {
   it('should return hash password', () => {
-    jest.spyOn(crypto, 'randomBytes').mockImplementation((size) => {
+    vitest.spyOn(crypto, 'randomBytes').mockImplementation((size) => {
       const buffer = Buffer.alloc(size);
       for (let i = 0; i < size; i++) {
         buffer.fill(i, i);

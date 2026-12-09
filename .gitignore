@@ -22,7 +22,6 @@ node_modules
 
 *.tsbuildinfo
 
-/configs/*/dist
 /packages/*/coverage
 /packages/*/lib
 /projects/*/coverage

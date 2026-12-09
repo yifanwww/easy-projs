@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { beforeEach, describe, expect, it, vitest } from 'vitest';
 import { EnumUtil } from '../enum.js';
 import { ObjectUtil } from '../object.js';
 
@@ -36,7 +36,7 @@ describe(`Test static method \`${EnumUtil.name}.${EnumUtil.is.name}\``, () => {
 
 describe(`Test static method \`${EnumUtil.name}.${EnumUtil.reverseKeyValue.name}\``, () => {
   beforeEach(() => {
-    jest.spyOn(ObjectUtil, 'reverseKeyValue');
+    vitest.spyOn(ObjectUtil, 'reverseKeyValue');
   });
 
   it(`should call ${ObjectUtil.name}.${ObjectUtil.reverseKeyValue.name}`, () => {

@@ -4,5 +4,6 @@
     "rootDir": "src"
   },
   "include": ["src/**/*"],
-  "exclude": []
+  "exclude": [],
+  "references": [{ "path": "./tsconfig.vite.json" }]
 }

@@ -2,7 +2,6 @@ import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import eslintConfig from './rules.eslint.js';
 import importConfig from './rules.import.js';
-import jestConfig from './rules.jest.js';
 import prettierConfig from './rules.prettier.js';
 import reactConfig from './rules.react.js';
 import reactHooksConfig from './rules.react-hooks.js';
@@ -30,6 +29,5 @@ export const recommended = {
       globals: globals.browser,
     },
   }),
-  jest: jestConfig,
   vitest: vitestConfig,
 };

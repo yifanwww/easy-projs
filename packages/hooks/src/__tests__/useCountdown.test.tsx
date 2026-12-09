@@ -1,6 +1,6 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, render } from '@testing-library/react';
 import { useLayoutEffect } from 'react';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vitest } from 'vitest';
 import { useCountdown } from '../useCountdown.js';
 import { validateHookValueNotChanged } from './helpers.js';
 
@@ -11,7 +11,7 @@ describe(`Test react hook \`${useCountdown.name}\``, () => {
   let intervalId: number;
 
   beforeAll(() => {
-    jest.useFakeTimers();
+    vitest.useFakeTimers();
 
     intervalId = window.setInterval(() => {
       dateTime++;
@@ -19,13 +19,13 @@ describe(`Test react hook \`${useCountdown.name}\``, () => {
   });
 
   afterAll(() => {
-    jest.useRealTimers();
+    vitest.useRealTimers();
 
     clearInterval(intervalId);
   });
 
   beforeEach(() => {
-    jest.spyOn(Date, 'now').mockImplementation(() => dateTime);
+    vitest.spyOn(Date, 'now').mockImplementation(() => dateTime);
   });
 
   afterEach(() => {
@@ -47,18 +47,18 @@ describe(`Test react hook \`${useCountdown.name}\``, () => {
     expect(renderCount).toBe(2);
 
     // need 50 extra milliseconds to ensure the countdown has started
-    act(() => jest.advanceTimersByTime(50));
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(50));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(3);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(4);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(5);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(6);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(7);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(7);
   });
 
@@ -79,19 +79,19 @@ describe(`Test react hook \`${useCountdown.name}\``, () => {
     expect(renderCount).toBe(2);
 
     // need 50 extra milliseconds to ensure the countdown has started
-    act(() => jest.advanceTimersByTime(50));
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(50));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(3);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(4);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(5);
 
     unmount();
 
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(5);
-    act(() => jest.advanceTimersByTime(1000));
+    act(() => vitest.advanceTimersByTime(1000));
     expect(renderCount).toBe(5);
   });
 });

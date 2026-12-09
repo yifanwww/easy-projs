@@ -25,10 +25,10 @@ export default defineConfig({
     port: 3000,
   },
   test: {
-    setupFiles: ['./src/test.setup.ts'],
-
     include: ['src/**/*.{spec,test}.{ts,tsx}'],
     environment: 'jsdom',
+
+    setupFiles: ['./src/test.setup.ts'],
 
     coverage: {
       include: ['src/**/*.{ts,tsx}'],

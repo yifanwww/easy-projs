@@ -1,5 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook } from '@testing-library/react';
+import { afterAll, beforeAll, describe, expect, it, vitest } from 'vitest';
 import { useDelayFn } from '../useDelayFn.js';
 import { validateHookValueNotChanged } from './helpers.js';
 
@@ -9,44 +9,44 @@ describe(`Test react hook \`${useDelayFn.name}\``, () => {
   validateHookValueNotChanged('should return the same function', () => [useDelayFn(noop)]);
 
   beforeAll(() => {
-    jest.useFakeTimers();
+    vitest.useFakeTimers();
   });
 
   afterAll(() => {
-    jest.useRealTimers();
+    vitest.useRealTimers();
   });
 
   it('should trigger only once', () => {
-    const fn = jest.fn(() => {});
+    const fn = vitest.fn(() => {});
     const { result } = renderHook(() => useDelayFn(fn, 500));
     expect(fn).toHaveBeenCalledTimes(0);
 
     act(() => result.current());
 
     expect(fn).toHaveBeenCalledTimes(0);
-    jest.advanceTimersByTime(500);
+    vitest.advanceTimersByTime(500);
     expect(fn).toHaveBeenCalledTimes(1);
-    jest.advanceTimersByTime(500);
+    vitest.advanceTimersByTime(500);
     expect(fn).toHaveBeenCalledTimes(1);
   });
 
   it('should trigger multiple times', () => {
-    const fn = jest.fn(() => {});
+    const fn = vitest.fn(() => {});
     const { result } = renderHook(() => useDelayFn(fn, 500));
     expect(fn).toHaveBeenCalledTimes(0);
 
     act(() => result.current());
 
     expect(fn).toHaveBeenCalledTimes(0);
-    jest.advanceTimersByTime(250);
+    vitest.advanceTimersByTime(250);
     expect(fn).toHaveBeenCalledTimes(0);
 
     act(() => result.current());
 
     expect(fn).toHaveBeenCalledTimes(0);
-    jest.advanceTimersByTime(500);
+    vitest.advanceTimersByTime(500);
     expect(fn).toHaveBeenCalledTimes(1);
-    jest.advanceTimersByTime(500);
+    vitest.advanceTimersByTime(500);
     expect(fn).toHaveBeenCalledTimes(1);
   });
 
@@ -58,18 +58,18 @@ describe(`Test react hook \`${useDelayFn.name}\``, () => {
   });
 
   it('should not execute fn after unmount', () => {
-    const fn = jest.fn(() => {});
+    const fn = vitest.fn(() => {});
     const { result, unmount } = renderHook(() => useDelayFn(fn, 500));
 
     act(() => result.current());
     expect(fn).toHaveBeenCalledTimes(0);
 
-    jest.advanceTimersByTime(250);
+    vitest.advanceTimersByTime(250);
     unmount();
-    jest.advanceTimersByTime(250);
+    vitest.advanceTimersByTime(250);
 
     expect(fn).toHaveBeenCalledTimes(0);
-    jest.advanceTimersByTime(100);
+    vitest.advanceTimersByTime(100);
     expect(fn).toHaveBeenCalledTimes(0);
   });
 });

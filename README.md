@@ -9,7 +9,7 @@ The workspace is managed with [pnpm workspaces](https://pnpm.io/workspaces) and 
 three top-level sections:
 
 ```
-configs/    — Shared tooling configurations (ESLint, Jest, TypeScript, Stylelint)
+configs/    — Shared tooling configurations (ESLint, TypeScript, Stylelint)
 packages/   — Reusable libraries published under the @easy-lib scope
 projects/   — Standalone applications and internal tooling
 ```
@@ -18,9 +18,8 @@ projects/   — Standalone applications and internal tooling
 
 | Package                                                     | Description                                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [`@easy-config/eslint-config`](configs/eslint-config)       | Shared ESLint rule presets for TypeScript, React, and Jest                     |
+| [`@easy-config/eslint-config`](configs/eslint-config)       | Shared ESLint rule presets for TypeScript, React, and Vitest                   |
 | [`@easy-config/global-types`](configs/global-types)         | Global TypeScript type declarations (e.g. asset module types)                  |
-| [`@easy-config/jest-config`](configs/jest-config)           | Jest configuration presets and a `unit-test` CLI for multiple environments     |
 | [`@easy-config/stylelint-config`](configs/stylelint-config) | Shared Stylelint rules for CSS                                                 |
 | [`@easy-config/tsconfigs`](configs/tsconfigs)               | TypeScript `tsconfig` base files for browser, Node.js, React, and Vite targets |
 
@@ -34,7 +33,7 @@ projects/   — Standalone applications and internal tooling
 | [`@easy-lib/utils`](packages/utils)                 | General-purpose JavaScript/TypeScript utilities              |
 | [`@easy-lib/utils-browser`](packages/utils-browser) | Browser-specific utility functions                           |
 | [`@easy-lib/utils-server`](packages/utils-server)   | Server-side utility functions                                |
-| [`@easy-lib/utils-test`](packages/utils-test)       | Testing utilities built on top of Jest and Testing Library   |
+| [`@easy-lib/utils-test`](packages/utils-test)       | Testing utilities for environment mocking                    |
 
 ### React
 
@@ -82,7 +81,6 @@ Requires Node.js ≥ 26 and [pnpm](https://pnpm.io).
 ```sh
 pnpm install            # Install dependencies
 pnpm run build          # Build all packages
-pnpm run build-configs  # Build only config packages
 pnpm run build-libs     # Build only library packages
 pnpm run test           # Run all tests
 pnpm run lint           # Run all linters

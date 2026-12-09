@@ -30,9 +30,7 @@
   "devDependencies": {
     "@easy-config/eslint-config": "workspace:^",
     "@easy-config/global-types": "workspace:^",
-    "@easy-config/jest-config": "workspace:^",
     "@easy-config/tsconfigs": "workspace:^",
-    "@jest/globals": "catalog:",
     "@typescript/native": "catalog:",
     "concurrently": "catalog:",
     "eslint": "catalog:",

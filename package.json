@@ -17,7 +17,6 @@
   "packageManager": "pnpm@12.21.0",
   "scripts": {
     "build": "pnpm run --recursive --stream build",
-    "build-configs": "pnpm run --filter @easy-config/* --stream build",
     "build-libs": "pnpm run --filter @easy-lib/* --stream build",
     "clean": "pnpm run --recursive --no-sort clean",
     "format": "prettier --write \"**/*.{cjs,cts,css,html,js,json,jsx,md,mjs,mts,ts,tsx,yaml,yml}\"",

@@ -1,5 +1,5 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, renderHook } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vitest } from 'vitest';
 import { useDoubleTrigger } from '../useDoubleTrigger.js';
 import { validateHookValueNotChanged } from './helpers.js';
 
@@ -12,7 +12,7 @@ describe(`Test react hook \`${useDoubleTrigger.name}\``, () => {
   let intervalId: number;
 
   beforeAll(() => {
-    jest.useFakeTimers();
+    vitest.useFakeTimers();
 
     intervalId = window.setInterval(() => {
       dateTime++;
@@ -20,13 +20,13 @@ describe(`Test react hook \`${useDoubleTrigger.name}\``, () => {
   });
 
   afterAll(() => {
-    jest.useRealTimers();
+    vitest.useRealTimers();
 
     clearInterval(intervalId);
   });
 
   beforeEach(() => {
-    jest.spyOn(Date, 'now').mockImplementation(() => dateTime);
+    vitest.spyOn(Date, 'now').mockImplementation(() => dateTime);
   });
 
   afterEach(() => {
@@ -34,7 +34,7 @@ describe(`Test react hook \`${useDoubleTrigger.name}\``, () => {
   });
 
   it('should trigger only once', () => {
-    const fn = jest.fn(() => {});
+    const fn = vitest.fn(() => {});
     const { result } = renderHook(() => useDoubleTrigger(fn, 100));
     expect(fn).toHaveBeenCalledTimes(0);
 
@@ -43,22 +43,22 @@ describe(`Test react hook \`${useDoubleTrigger.name}\``, () => {
   });
 
   it('should trigger multiple times', () => {
-    const fn = jest.fn(() => {});
+    const fn = vitest.fn(() => {});
     const { result } = renderHook(() => useDoubleTrigger(fn, 250));
     expect(fn).toHaveBeenCalledTimes(0);
 
     act(() => result.current());
     expect(fn).toHaveBeenCalledTimes(0);
 
-    jest.advanceTimersByTime(50);
+    vitest.advanceTimersByTime(50);
     act(() => result.current());
     expect(fn).toHaveBeenCalledTimes(1);
 
-    jest.advanceTimersByTime(50);
+    vitest.advanceTimersByTime(50);
     act(() => result.current());
     expect(fn).toHaveBeenCalledTimes(1);
 
-    jest.advanceTimersByTime(50);
+    vitest.advanceTimersByTime(50);
     act(() => result.current());
     expect(fn).toHaveBeenCalledTimes(2);
   });

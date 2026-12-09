@@ -29,7 +29,6 @@
   },
   "dependencies": {
     "@easy-lib/types": "workspace:^",
-    "@jest/globals": "catalog:",
     "@testing-library/react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
@@ -38,7 +37,6 @@
   "devDependencies": {
     "@easy-config/eslint-config": "workspace:^",
     "@easy-config/global-types": "workspace:^",
-    "@easy-config/jest-config": "workspace:^",
     "@easy-config/tsconfigs": "workspace:^",
     "@typescript/native": "catalog:",
     "concurrently": "catalog:",

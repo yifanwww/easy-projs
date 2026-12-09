@@ -1,0 +1,4 @@
+{
+  "extends": "@easy-config/tsconfigs/tsconfig.vite.json",
+  "include": ["vitest.config.ts"]
+}

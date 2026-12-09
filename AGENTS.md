@@ -20,7 +20,6 @@ Managed with pnpm workspaces. TypeScript throughout.
 ```sh
 pnpm install            # Install dependencies
 pnpm run build          # Build all packages recursively
-pnpm run build-configs  # Build `@easy-config/*` packages
 pnpm run build-libs     # Build `@easy-lib/*` packages
 pnpm run clean          # Clean all build artifacts
 pnpm run format         # Format with Prettier
@@ -34,9 +33,8 @@ pnpm run typecheck      # Type-check all packages
 
 ```
 configs/              Shared tooling configs (@easy-config/*)
-  eslint-config/        ESLint rule presets for TS, React, Jest
+  eslint-config/        ESLint rule presets for TS, React, Vitest
   global-types/         Global TypeScript type declarations
-  jest-config/          Jest presets + unit-test CLI
   stylelint-config/     Stylelint rules for CSS
   tsconfigs/            tsconfig base files for browser, Node, React, Vite
 packages/             Reusable libraries (@easy-lib/*)
@@ -44,7 +42,7 @@ packages/             Reusable libraries (@easy-lib/*)
   utils/                General-purpose JS/TS utilities
   utils-browser/        Browser-specific utilities
   utils-server/         Server-side utilities
-  utils-test/           Testing utilities (Jest, Testing Library)
+  utils-test/           Testing utilities (environment mocking)
   hooks/                Custom React hooks
   rc/                   Base React component library
   rc-antd/              React components built on Ant Design

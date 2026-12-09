@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { formatLog, formatLogFactory } from '../formatLog.js';
 
 describe(`Test fn \`${formatLog.name}\``, () => {

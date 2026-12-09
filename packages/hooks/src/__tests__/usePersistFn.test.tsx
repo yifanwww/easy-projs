@@ -1,7 +1,7 @@
-import { describe, expect, it } from '@jest/globals';
 import { act, render, renderHook } from '@testing-library/react';
 import { assert } from 'es-toolkit';
 import { useState } from 'react';
+import { describe, expect, it } from 'vitest';
 import { usePersistFn } from '../usePersistFn.js';
 import { validateHookValueNotChanged } from './helpers.js';
 

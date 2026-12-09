@@ -1,6 +1,6 @@
-import { describe, expect, it } from '@jest/globals';
 import { render } from '@testing-library/react';
 import { useEffect, useRef } from 'react';
+import { describe, expect, it } from 'vitest';
 import { useImmediateFocus } from '../useImmediateFocus.js';
 
 describe(`Test react hook \`${useImmediateFocus.name}\``, () => {

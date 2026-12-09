@@ -1,4 +1,4 @@
-import { describe, expect, it, jest } from '@jest/globals';
+import { describe, expect, it, vitest } from 'vitest';
 import { ArrayUtil } from '../array.js';
 
 describe(`Test static method \`${ArrayUtil.name}.${ArrayUtil.filterFalsy.name}\``, () => {
@@ -17,16 +17,21 @@ describe(`Test static method \`${ArrayUtil.name}.${ArrayUtil.filterFalsy.name}\`
 
 describe(`Test static method \`${ArrayUtil.name}.${ArrayUtil.includes.name}\``, () => {
   it('should check if array includes search element', () => {
-    const spy = jest.spyOn(Array.prototype, 'includes');
+    const spy = vitest.spyOn(Array.prototype, 'includes');
 
-    expect(spy).toHaveBeenCalledTimes(0);
+    const results = [
+      ArrayUtil.includes([], undefined),
+      ArrayUtil.includes([], null),
+      ArrayUtil.includes([undefined, null], undefined),
+      ArrayUtil.includes([undefined, null], null),
+    ];
 
-    expect(ArrayUtil.includes([], undefined)).toBe(false);
-    expect(ArrayUtil.includes([], null)).toBe(false);
-    expect(ArrayUtil.includes([undefined, null], undefined)).toBe(true);
-    expect(ArrayUtil.includes([undefined, null], null)).toBe(true);
+    // Read the count before asserting, because Vitest's assertion internals also call `Array.prototype.includes`.
+    const callCount = spy.mock.calls.length;
+    spy.mockRestore();
 
-    expect(spy).toHaveBeenCalledTimes(4);
+    expect(results).toStrictEqual([false, false, true, true]);
+    expect(callCount).toBe(4);
   });
 });
 

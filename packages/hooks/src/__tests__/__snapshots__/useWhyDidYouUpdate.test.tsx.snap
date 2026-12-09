@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 1`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with complex props 1`] = `
 {
   "console": "log",
   "messages": [
@@ -9,7 +9,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 1
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 2`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with complex props 2`] = `
 {
   "console": "log",
   "messages": [
@@ -26,7 +26,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 2
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 3`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with complex props 3`] = `
 {
   "console": "log",
   "messages": [
@@ -50,7 +50,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 3
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 4`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with complex props 4`] = `
 {
   "console": "log",
   "messages": [
@@ -75,7 +75,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with complex props 4
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 1`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with simple props 1`] = `
 {
   "console": "log",
   "messages": [
@@ -84,7 +84,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 1`
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 2`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with simple props 2`] = `
 {
   "console": "log",
   "messages": [
@@ -99,7 +99,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 2`
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 3`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with simple props 3`] = `
 {
   "console": "log",
   "messages": [
@@ -114,7 +114,7 @@ exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 3`
 }
 `;
 
-exports[`Test react hook \`useWhyDidYouUpdate\` should work with simple props 4`] = `
+exports[`Test react hook \`useWhyDidYouUpdate\` > should work with simple props 4`] = `
 {
   "console": "log",
   "messages": [

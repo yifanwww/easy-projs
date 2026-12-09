@@ -1,5 +1,5 @@
-import { describe, expect, it, jest } from '@jest/globals';
 import { renderHook } from '@testing-library/react';
+import { describe, expect, it, vitest } from 'vitest';
 import { useConst } from '../useConst.js';
 import { validateHookValueNotChanged } from './helpers.js';
 
@@ -9,7 +9,7 @@ describe(`Test react hook \`${useConst.name}\``, () => {
   validateHookValueNotChanged('should return the same value with function initializer', () => [useConst(Math.random)]);
 
   it('should call the function initializer only once', () => {
-    const initializer = jest.fn(() => Math.random());
+    const initializer = vitest.fn(() => Math.random());
     const { rerender, result } = renderHook(() => useConst(initializer));
 
     const firstValue = result.current;
@@ -22,7 +22,7 @@ describe(`Test react hook \`${useConst.name}\``, () => {
   });
 
   it('should work with a function initializer which returns `undefined`', () => {
-    const initializer = jest.fn(() => undefined);
+    const initializer = vitest.fn(() => undefined);
     const { rerender } = renderHook(() => useConst(initializer));
 
     // Re-render the component

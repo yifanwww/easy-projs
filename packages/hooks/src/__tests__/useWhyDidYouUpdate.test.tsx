@@ -1,21 +1,21 @@
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { render } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vitest } from 'vitest';
 import { useWhyDidYouUpdate } from '../useWhyDidYouUpdate.js';
 
 function mockConsoleToMatchSnapshot() {
-  jest
+  vitest
     .spyOn(console, 'debug')
     .mockImplementation((...messages) => expect({ console: 'debug', messages }).toMatchSnapshot());
-  jest
+  vitest
     .spyOn(console, 'error')
     .mockImplementation((...messages) => expect({ console: 'error', messages }).toMatchSnapshot());
-  jest
+  vitest
     .spyOn(console, 'info')
     .mockImplementation((...messages) => expect({ console: 'info', messages }).toMatchSnapshot());
-  jest
+  vitest
     .spyOn(console, 'log')
     .mockImplementation((...messages) => expect({ console: 'log', messages }).toMatchSnapshot());
-  jest
+  vitest
     .spyOn(console, 'warn')
     .mockImplementation((...messages) => expect({ console: 'warn', messages }).toMatchSnapshot());
 }

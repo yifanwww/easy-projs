@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it } from 'vitest';
 import { ObjectUtil } from '../object.js';
 
 describe(`Test static method \`${ObjectUtil.name}.${ObjectUtil.reverseKeyValue.name}\``, () => {

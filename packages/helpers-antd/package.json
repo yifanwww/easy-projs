@@ -25,8 +25,10 @@
     "format": "prettier --write \"**/*.{cjs,cts,css,html,js,json,jsx,md,mjs,mts,ts,tsx,yaml,yml}\"",
     "lint": "eslint .",
     "lint-fix": "eslint . --fix",
-    "test": "unit-test webapp-esm",
-    "typecheck": "tsc --project tsconfig.json --noEmit --incremental false"
+    "test": "vitest run",
+    "typecheck": "pnpm run typecheck:vite && pnpm run typecheck:src",
+    "typecheck:src": "tsc --project tsconfig.json --noEmit --incremental false",
+    "typecheck:vite": "tsc --project tsconfig.vite.json --noEmit --incremental false --composite false"
   },
   "dependencies": {
     "antd": "catalog:",
@@ -35,15 +37,15 @@
   "devDependencies": {
     "@easy-config/eslint-config": "workspace:^",
     "@easy-config/global-types": "workspace:^",
-    "@easy-config/jest-config": "workspace:^",
     "@easy-config/tsconfigs": "workspace:^",
-    "@jest/globals": "catalog:",
     "@types/react": "catalog:",
     "@typescript/native": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
     "concurrently": "catalog:",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "rimraf": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

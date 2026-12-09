@@ -1,6 +1,6 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { render } from '@testing-library/react';
 import { createRef, forwardRef, useImperativeHandle } from 'react';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vitest } from 'vitest';
 import { useTimeout } from '../useTimeout.js';
 import { validateHookValueNotChanged } from './helpers.js';
 
@@ -14,11 +14,11 @@ describe(`Test react hook \`${useTimeout.name}\``, () => {
   let timesCalled = 0;
 
   beforeAll(() => {
-    jest.useFakeTimers();
+    vitest.useFakeTimers();
   });
 
   afterAll(() => {
-    jest.useRealTimers();
+    vitest.useRealTimers();
   });
 
   afterEach(() => {
@@ -41,10 +41,10 @@ describe(`Test react hook \`${useTimeout.name}\``, () => {
     render(<TestComponent />);
     expect(timesCalled).toBe(0);
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(1);
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(1);
   });
 
@@ -54,7 +54,7 @@ describe(`Test react hook \`${useTimeout.name}\``, () => {
 
     unmount();
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(0);
   });
 
@@ -62,12 +62,12 @@ describe(`Test react hook \`${useTimeout.name}\``, () => {
     const ref = createRef<{ clearTimeout: () => void }>();
     render(<TestComponent ref={ref} />);
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(1);
 
     ref.current?.clearTimeout();
 
-    jest.runOnlyPendingTimers();
+    vitest.runOnlyPendingTimers();
     expect(timesCalled).toBe(1);
   });
 });

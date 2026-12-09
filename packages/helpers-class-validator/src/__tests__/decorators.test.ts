@@ -1,5 +1,5 @@
-import { describe, expect, it } from '@jest/globals';
 import { Equals, Validator } from 'class-validator';
+import { describe, expect, it } from 'vitest';
 import { IsEmptyStringIgnorable, IsUndefinable } from '../decorators.js';
 
 describe(`Test decorator \`${IsUndefinable.name}}\``, () => {
