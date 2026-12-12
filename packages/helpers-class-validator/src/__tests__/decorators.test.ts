@@ -26,6 +26,18 @@ describe(`Test decorator \`${IsUndefinable.name}}\``, () => {
     expect(errors[0].constraints).toStrictEqual({ equals: 'title must be equal to test' });
     expect(errors[0].value).toBe('bad_value');
   });
+
+  it('should validate a property when value is supplied (null)', async () => {
+    const model = new MyClass();
+    // @ts-expect-error pass a wrong value here
+    model.title = null;
+    const errors = await new Validator().validate(model);
+    expect(errors).toHaveLength(1);
+    expect(errors[0].target).toBe(model);
+    expect(errors[0].property).toBe('title');
+    expect(errors[0].constraints).toStrictEqual({ equals: 'title must be equal to test' });
+    expect(errors[0].value).toBe(null);
+  });
 });
 
 describe(`Test decorator \`${IsEmptyStringIgnorable.name}}\``, () => {
