@@ -102,11 +102,18 @@ human-only restrictions from a command name: inspect its effects and the reposit
 Do not run development servers, installers, packaging, deployment, or destructive commands as a
 side effect of setting up documentation.
 
-For new command guidance, use **Command**, **Purpose**, and **Agent Use** columns. Inspect script
-bodies and side effects, including package hooks. Distinguish ordinary finite validation from
-long-running or interactive sessions, destructive cleanup, native packaging, and externally
-mutating delivery. Record the actual repository restriction or authorization requirement and a
-short reason. Inspect or clarify unresolved consequential effects before running the command.
+The commands table covers only commands the repository itself introduces: its own scripts, wrappers,
+task-runner aliases, and documented workflows. Do not list generic ecosystem or tool commands that
+any repository would use. Keep generic prerequisites, such as dependency installation, in the
+getting-started documentation instead.
+
+For new command guidance, use **Command**, **Purpose**, and **Agent access** columns. **Agent access**
+allows exactly two values: `Safe` when an agent may run the command, and `Human only` when only a
+human may run it. Inspect script bodies and side effects, including package hooks. Distinguish
+ordinary finite validation from long-running or interactive sessions, destructive cleanup, native
+packaging, and externally mutating delivery. Record the actual repository restriction or
+authorization requirement and a short reason. Inspect or clarify unresolved consequential effects
+before running the command.
 
 ## Optional workflow structure
 
