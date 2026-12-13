@@ -55,7 +55,6 @@ packages/             Reusable libraries (@easy-lib/*)
 projects/             Standalone applications and scripts
   webapp/               Web application
   misc-scripts/         Miscellaneous scripts
-scripts/              Monorepo-level scripts
 skills/               Agent skill definitions
 templates/            Project templates (server, software)
 ```
