@@ -15,18 +15,16 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 export default defineConfig([
   globalIgnores(['**/*.cjs', '**/*.js', '**/*.mjs', 'coverage/', 'lib/']),
   recommended.node,
-  recommended.vitest,
 ]);
 ```
 
 ## Presets
 
-| Preset               | Contents                                                                    |
-| -------------------- | --------------------------------------------------------------------------- |
-| `recommended.basic`  | ESLint, TypeScript, and import rules, with Prettier conflicts disabled last |
-| `recommended.node`   | `recommended.basic` plus the Node.js globals                                |
-| `recommended.react`  | `recommended.basic` plus React and React Hooks rules, with browser globals  |
-| `recommended.vitest` | Vitest rules                                                                |
+| Preset              | Contents                                                                   |
+| ------------------- | -------------------------------------------------------------------------- |
+| `recommended.basic` | TypeScript rules, with Prettier conflicts disabled last                    |
+| `recommended.node`  | `recommended.basic` plus the Node.js globals                               |
+| `recommended.react` | `recommended.basic` plus React and React Hooks rules, with browser globals |
 
 Type-aware TypeScript rules get their type information from the parser's `projectService` option,
 so `parserOptions.project` does not need to be configured.

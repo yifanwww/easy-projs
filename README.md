@@ -20,7 +20,7 @@ templates/  — Reference configuration files for servers and workstations
 
 | Package                                                     | Description                                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [`@easy-config/eslint-config`](configs/eslint-config)       | Shared ESLint rule presets for TypeScript, React, and Vitest                   |
+| [`@easy-config/eslint-config`](configs/eslint-config)       | Shared ESLint rule presets for TypeScript and React                            |
 | [`@easy-config/global-types`](configs/global-types)         | Global TypeScript type declarations (e.g. asset module types)                  |
 | [`@easy-config/stylelint-config`](configs/stylelint-config) | Shared Stylelint rules for CSS                                                 |
 | [`@easy-config/tsconfigs`](configs/tsconfigs)               | TypeScript `tsconfig` base files for browser, Node.js, React, and Vite targets |

@@ -13,7 +13,6 @@ export function validateHookValueNotChanged<TValues extends unknown[]>(
   useHook: () => TValues,
   useHookAgain?: () => TValues,
 ): void {
-  // eslint-disable-next-line vitest/valid-title
   it(testDescription, () => {
     let callCount = 0;
 
@@ -39,7 +38,6 @@ export function validateHookValueNotChanged<TValues extends unknown[]>(
         expect(latestValues[i]).toBe(firstValues[i]);
       } catch {
         // Make a more informative error message
-        // eslint-disable-next-line vitest/no-conditional-expect
         expect('').toBe(
           `Identity of value at index ${i} has changed. This might help identify it:\n${String(latestValues[i])}`,
         );

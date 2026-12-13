@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 import { useEffect, useRef } from 'react';
 
 export function useWhyDidYouUpdate<P extends object>(name: string, props: P): void;

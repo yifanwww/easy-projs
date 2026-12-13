@@ -1,13 +1,10 @@
 import { defineConfig } from 'eslint/config';
-import prettierConfig from 'eslint-plugin-prettier/recommended';
+import configPrettier from 'eslint-config-prettier';
+import configPrettierOverrides from 'eslint-config-prettier/prettier';
 
 export default defineConfig([
   {
     name: 'easy-config-eslint/rules-prettier',
-    extends: [prettierConfig],
-    rules: {
-      // https://github.com/prettier/eslint-plugin-prettier
-      'prettier/prettier': 'off',
-    },
+    extends: [configPrettier, configPrettierOverrides],
   },
 ]);

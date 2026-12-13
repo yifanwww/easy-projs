@@ -14,8 +14,6 @@ createRoot(document.getElementById('app')!).render(
 // If you want to start measuring performance in your app, pass a function to log results
 // (for example: reportWebVitals(console.log)) or send to an analytics endpoint.
 // Learn more: https://create-react-app.dev/docs/measuring-performance/
-// eslint-disable-next-line no-console
 reportWebVitals(console.info);
 
-// eslint-disable-next-line no-console
 console.info(`[version]: "${__APP_VERSION__}", [hash]: "${__APP_HASH__}"`);

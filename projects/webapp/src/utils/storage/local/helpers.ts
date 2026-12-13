@@ -9,7 +9,6 @@ export function tryParseLocalStorageJsonValue<T>(value: string, key: string | St
   try {
     return JSON.parse(value) as T;
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.warn(`Error occurs when parsing local storage item ${typeof key === 'string' ? key : key.main}`, err);
     return null;
   }

@@ -20,11 +20,7 @@
     "format": "prettier --write \"**/*.{cjs,cts,css,html,js,json,jsx,md,mjs,mts,ts,tsx,yaml,yml}\""
   },
   "dependencies": {
-    "@eslint/js": "catalog:",
-    "confusing-browser-globals": "catalog:",
     "eslint-config-prettier": "catalog:",
-    "eslint-plugin-import": "catalog:",
-    "eslint-plugin-prettier": "catalog:",
     "eslint-plugin-react": "catalog:",
     "eslint-plugin-react-hooks": "catalog:",
     "globals": "catalog:",
@@ -32,15 +28,12 @@
   },
   "devDependencies": {
     "@easy-config/tsconfigs": "workspace:^",
-    "@types/confusing-browser-globals": "catalog:",
     "@typescript/native": "catalog:",
-    "@vitest/eslint-plugin": "catalog:",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "eslint": "catalog:",
-    "prettier": "catalog:"
+    "eslint": "catalog:"
   }
 }

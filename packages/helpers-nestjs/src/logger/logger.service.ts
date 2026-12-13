@@ -129,7 +129,6 @@ export class ServerLoggerService implements LoggerService {
    * Write a 'log' level log, if the configured level allows for it.
    */
   log(message: string | ILogObject, context?: string) {
-    // eslint-disable-next-line no-param-reassign
     context ??= this._context;
 
     const logger = ServerLoggerService.LOGGER;
@@ -147,7 +146,6 @@ export class ServerLoggerService implements LoggerService {
    * Write a 'fatal' level log, if the configured level allows for it.
    */
   fatal(message: string | ILogObject, context?: string) {
-    // eslint-disable-next-line no-param-reassign
     context ??= this._context;
 
     const logger = ServerLoggerService.LOGGER;
@@ -165,7 +163,6 @@ export class ServerLoggerService implements LoggerService {
    * Write an 'error' level log, if the configured level allows for it.
    */
   error(message: string | ILogObject | Error, trace?: string, context?: string) {
-    // eslint-disable-next-line no-param-reassign
     context ??= this._context;
 
     const logger = ServerLoggerService.LOGGER;
@@ -189,7 +186,6 @@ export class ServerLoggerService implements LoggerService {
    * Write a 'warn' level log, if the configured level allows for it.
    */
   warn(message: string | ILogObject, context?: string) {
-    // eslint-disable-next-line no-param-reassign
     context ??= this._context;
 
     const logger = ServerLoggerService.LOGGER;
@@ -207,7 +203,6 @@ export class ServerLoggerService implements LoggerService {
    * Write a 'verbose' level log, if the configured level allows for it.
    */
   verbose(message: string | ILogObject, context?: string) {
-    // eslint-disable-next-line no-param-reassign
     context ??= this._context;
 
     const logger = ServerLoggerService.LOGGER;
@@ -225,7 +220,6 @@ export class ServerLoggerService implements LoggerService {
    * Write a 'debug' level log, if the configured level allows for it.
    */
   debug(message: string | ILogObject, context?: string) {
-    // eslint-disable-next-line no-param-reassign
     context ??= this._context;
 
     const logger = ServerLoggerService.LOGGER;

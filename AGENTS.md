@@ -36,7 +36,7 @@ Prerequisites and dependency installation are covered in [README: Development](R
 
 ```
 configs/              Shared tooling configs (@easy-config/*)
-  eslint-config/        ESLint rule presets for TS, React, Vitest
+  eslint-config/        ESLint rule presets for TS and React
   global-types/         Global TypeScript type declarations
   stylelint-config/     Stylelint rules for CSS
   tsconfigs/            tsconfig base files for browser, Node, React, Vite
