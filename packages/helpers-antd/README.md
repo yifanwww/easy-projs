@@ -6,7 +6,7 @@ A package that contains Ant-Design helpers.
 
 Execute `pnpm run build` to build this package.
 
-### Do coverage test
+### Run tests
 
-- Execute `pnpm run test` to watch test.
-- Execute `pnpm run test-full` to do full coverage test.
+- Execute `pnpm run test` to run the tests once.
+- Execute `pnpm run test --coverage` to run the tests with coverage.

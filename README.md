@@ -6,12 +6,14 @@ libraries to make starting and maintaining projects easier.
 ## Repository Structure
 
 The workspace is managed with [pnpm workspaces](https://pnpm.io/workspaces) and is organized into
-three top-level sections:
+five top-level sections:
 
 ```
 configs/    — Shared tooling configurations (ESLint, TypeScript, Stylelint)
-packages/   — Reusable libraries published under the @easy-lib scope
+packages/   — Reusable libraries under the @easy-lib scope
 projects/   — Standalone applications and internal tooling
+skills/     — Reusable agent skill workflows
+templates/  — Reference configuration files for servers and workstations
 ```
 
 ## Configs (`@easy-config/*`)
@@ -60,6 +62,15 @@ projects/   — Standalone applications and internal tooling
 | --------------------------------------- | ----------------------------------------------------------- |
 | [`misc-scripts`](projects/misc-scripts) | Miscellaneous maintenance scripts                           |
 | [`webapp`](projects/webapp)             | Main web application built with React, Ant Design, and Vite |
+
+## Templates
+
+The `templates/` folder holds reference configuration files that are copied onto fresh machines:
+
+- `templates/server/ubuntu/` — nginx site and stream configs, MySQL settings, and a systemd service
+  unit
+- `templates/software/` — developer tooling configs for Git, oh-my-posh, PowerShell, Python
+  (flake8), SSH, VS Code, and Windows Terminal
 
 ## Agent Skills
 

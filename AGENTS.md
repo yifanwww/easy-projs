@@ -17,17 +17,20 @@ Managed with pnpm workspaces. TypeScript throughout.
 
 ## Development Commands
 
-```sh
-pnpm install            # Install dependencies
-pnpm run build          # Build all packages recursively
-pnpm run build-libs     # Build `@easy-lib/*` packages
-pnpm run clean          # Clean all build artifacts
-pnpm run format         # Format with Prettier
-pnpm run lint           # Lint all packages
-pnpm run lint-fix       # Lint and auto-fix all packages
-pnpm run test           # Run all tests
-pnpm run typecheck      # Type-check all packages
-```
+Prerequisites and dependency installation are covered in [README: Development](README.md#development).
+
+| Command                                       | Purpose                                                                         | Agent access |
+| --------------------------------------------- | ------------------------------------------------------------------------------- | ------------ |
+| `pnpm run build`                              | Build every package: libraries emit `lib/`, the webapp emits `dist/`            | Safe         |
+| `pnpm run build-libs`                         | Build only `@easy-lib/*`, which the lint and test CI jobs need first            | Safe         |
+| `pnpm run typecheck`                          | Type-check every package without writing files                                  | Safe         |
+| `pnpm run lint`                               | Run ESLint across the workspace, plus Stylelint for the webapp's CSS            | Safe         |
+| `pnpm run lint-fix`                           | Apply ESLint and Stylelint autofixes                                            | Safe         |
+| `pnpm run format`                             | Format all files with Prettier                                                  | Safe         |
+| `pnpm run test`                               | Run every Vitest suite once; CI runs `pnpm run test --coverage`                 | Safe         |
+| `pnpm run clean`                              | Delete generated output (`lib/`, `dist/`, `coverage/`, `*.tsbuildinfo`)         | Safe         |
+| `pnpm --filter <package> run dev`             | Long-running: watch-build a library where defined, or run the webapp dev server | Human only   |
+| `pnpm --filter @easy-proj/webapp run preview` | Serve the built webapp from `dist/`; long-running                               | Human only   |
 
 ## Repository Layout
 
