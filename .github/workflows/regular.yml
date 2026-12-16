@@ -2,10 +2,10 @@ name: Regular Jobs
 
 on:
   push:
-    branches:
-      - '**'
-      - '!docs/*'
-      - '!skill/*'
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
 
 jobs:
   build:
