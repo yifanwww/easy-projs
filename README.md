@@ -1,5 +1,7 @@
 # easy-projs
 
+asdfasdf
+
 A personal monorepo that collects reusable code patterns, shared configurations, and utility
 libraries to make starting and maintaining projects easier.
 
