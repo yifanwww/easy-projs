@@ -23,8 +23,7 @@ function release(): void {
   // This environment variable is injected in Github Actions
   //
   // ```yml
-  // - name: Publish
-  //   run: node scripts/release.js
+  // - run: node scripts/release.mjs
   //   env:
   //     GITHUB_REF_NAME: ${{ github.ref_name }}
   // ```
