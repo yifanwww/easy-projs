@@ -1,5 +1,9 @@
 import child from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import semver from 'semver';
+
+const root = join(import.meta.dirname, '..');
 
 function getNpmTag(prerelease: readonly (string | number)[] | null): string {
   const type = typeof prerelease?.[0] !== 'string' ? null : prerelease[0];
@@ -19,7 +23,16 @@ function getNpmTag(prerelease: readonly (string | number)[] | null): string {
   }
 }
 
-const ALLOWED_PACKAGE_NAMES = ['<your_package_name>'];
+function isPublishable(packageName: string) {
+  const slug = packageName.split('/')[1];
+  if (!slug) return false;
+
+  const manifestPath = join(root, 'packages', slug, 'package.json');
+  if (!existsSync(manifestPath)) return false;
+
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  return manifest.name === packageName && manifest.private !== true;
+}
 
 function release(): void {
   // This environment variable is injected in Github Actions
@@ -36,7 +49,7 @@ function release(): void {
   // for example: @scope/name_v0.0.0, @scope/name_v0.0.0-alpha.1
   const [packageName, version] = tag.split('_');
 
-  if (!ALLOWED_PACKAGE_NAMES.includes(packageName)) return;
+  if (!isPublishable(packageName)) return;
 
   const prerelease = semver.prerelease(version);
   const npmTag = getNpmTag(prerelease);
