@@ -15,9 +15,6 @@
     "url": "git+https://github.com/yifanwww/easy-projs.git",
     "directory": "projects/webapp"
   },
-  "browserslist": [
-    "> 0.5% and last 9 versions"
-  ],
   "scripts": {
     "build": "vite build",
     "clean": "rimraf coverage dist node_modules/.vite",
@@ -56,8 +53,6 @@
     "@typescript/native": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "browserslist": "catalog:",
-    "browserslist-to-esbuild": "catalog:",
     "cross-env": "catalog:",
     "eslint": "catalog:",
     "prettier": "catalog:",
