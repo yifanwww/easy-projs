@@ -18,17 +18,7 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "sourceMap": true,
-    /**
-     * The following options will be turned on if option `--strict` is set:
-     * - alwaysStrict
-     * - noImplicitAny
-     * - noImplicitThis
-     * - strictBindCallApply
-     * - strictFunctionTypes
-     * - strictNullChecks
-     * - strictPropertyInitialization
-     * - useUnknownInCatchVariables
-     */
+    // See https://www.typescriptlang.org/tsconfig/#strict
     "strict": true,
     "stripInternal": true,
     "target": "es2024",
