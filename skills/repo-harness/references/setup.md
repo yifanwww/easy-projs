@@ -106,13 +106,18 @@ task-runner aliases, and documented workflows. Do not list generic ecosystem or 
 any repository would use. Keep generic prerequisites, such as dependency installation, in the
 getting-started documentation instead.
 
-For new command guidance, use **Command**, **Purpose**, and **Agent access** columns. **Agent access**
-allows exactly two values: `Safe` when an agent may run the command, and `Human only` when only a
-human may run it. Inspect script bodies and side effects, including package hooks. Distinguish
-ordinary finite validation from long-running or interactive sessions, destructive cleanup, native
-packaging, and externally mutating delivery. Record the actual repository restriction or
-authorization requirement and a short reason. Inspect or clarify unresolved consequential effects
-before running the command.
+For new command guidance, use **Command**, **Purpose**, and **Agent access** columns. Use exactly
+one of these three values for **Agent access**.
+
+- `Safe` means an agent may run the command without human approval.
+- `External write` means an agent needs prior human approval to change an external system,
+  for example by publishing a package to a registry.
+- `Human only` means only a human may run the command.
+
+Inspect script bodies and side effects, including package hooks. Distinguish ordinary finite
+validation from long-running or interactive sessions, destructive cleanup, native packaging,
+and external writes. Inspect or clarify unresolved consequential effects before running the
+command.
 
 ## Finish
 

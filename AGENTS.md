@@ -19,6 +19,9 @@ Managed with pnpm workspaces. TypeScript throughout.
 
 Prerequisites and dependency installation are covered in [README: Development](README.md#development).
 
+Agents may run `Safe` commands without approval. `External write` commands change an external
+system and require prior human approval. Only humans may run `Human only` commands.
+
 | Command                                       | Purpose                                                                         | Agent access |
 | --------------------------------------------- | ------------------------------------------------------------------------------- | ------------ |
 | `pnpm run build`                              | Build every package: libraries emit `lib/`, the webapp emits `dist/`            | Safe         |
