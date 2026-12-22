@@ -43,6 +43,19 @@ Some rules remain review criteria because reliable automation is unavailable. St
 and record consequential enforcement gaps in the existing debt tracker. Avoid making a
 brittle text-matching check stand in for semantic correctness.
 
+## Compare validation results
+
+When practical, run relevant checks before editing and repeat them afterward with the same
+scope and environment. Compare individual failures even when both runs fail.
+
+- **Verified pre-existing issue** — The same failure occurred before the change under
+  comparable conditions. Report any worsening separately.
+- **Regression** — Evidence ties a new or worsened failure to the change.
+- **Unknown cause** — A failure was observed, but the comparison is missing or inconclusive.
+  Report the failure and what would clarify its cause.
+- **Unverified** — A check was skipped, blocked, or incomplete. State why and what remains
+  untested.
+
 ## Make behavior inspectable
 
 Determine what evidence an agent can obtain for the affected behavior and what is missing. Use

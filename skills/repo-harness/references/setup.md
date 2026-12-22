@@ -1,16 +1,25 @@
 # Set up or repair the harness
 
-Use this procedure for requested harness setup, missing infrastructure, or repair.
+## Choose the scope
+
+- **Bootstrap** a repository with little guidance by establishing a minimal map, essential
+  conventions, and a way to validate changes.
+- **Adopt in an established repository** by mapping existing practices to the guidance below.
+  Fill demonstrated gaps and preserve project-specific conventions, names, and layout.
+- **Repair a specific problem** by using the [drift audit](engineering.md#reconcile-drift) on
+  the affected area. Move or rewrite content only where needed to resolve the problem.
 
 ## Inspect before writing
 
-Read `AGENTS.md`, `README.md`, dependency/build manifests, runtime entry points, existing docs,
+Inspect applicable agent instructions and local skills for overlapping or conflicting guidance.
+Identify one owner for each shared practice and link to it from other entry points. Keep reusable
+procedures in skills and project-specific commands, constraints, and exceptions in repository
+guidance. Preserve existing ownership where it works.
+
+Within scope, read `README.md`, dependency/build manifests, runtime entry points, existing docs,
 validation configuration, and architecture enforcement. Inspect data stores, deployment, and CI
 configuration where present. Identify the repository's applications, services, libraries, tools,
 and shared packages, their runtime/state owners, and project-specific operating constraints.
-
-For an existing harness, use the [drift audit](engineering.md#reconcile-drift) to identify repairs.
-Setup fills missing structure; a repair request may justify rewriting or moving affected content.
 
 Read [documentation guidance](documentation.md) before drafting.
 
@@ -62,7 +71,11 @@ project's needs.
 | `docs/TECH_DEBT.md`                 | Concrete unresolved gaps, their impact, and actionable follow-up                              |
 | `docs/<subsystem>/`                 | Current subsystem explanations when details would overwhelm the overview                      |
 
-Use the [quality guidance](quality.md) when creating or maintaining `QUALITY_SCORE.md`.
+Use a [scorecard](quality.md) when comparing areas helps prioritize improvements. Reassess
+affected grades when the evidence changes. Use a debt tracker for gaps that need follow-up
+across tasks. Update or close entries as the work progresses. Reuse existing assessments and
+issue trackers to avoid duplicate records.
+
 Use the [testing guidance](engineering.md#document-testing-practice) for `TESTING.md` or its existing
 equivalent; a small project's coherent development guide can own the same content.
 
