@@ -31,8 +31,7 @@
     "@easy-lib/types": "workspace:^",
     "@testing-library/react": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "type-fest": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@easy-config/eslint-config": "workspace:^",
