@@ -18,22 +18,27 @@
   "scripts": {
     "build": "pnpm run --recursive --stream build",
     "build-libs": "pnpm run --filter @easy-lib/* --stream build",
-    "clean": "pnpm run --recursive --no-sort clean",
+    "clean": "rimraf coverage && pnpm run --recursive --no-sort clean",
     "format": "prettier --write \"**/*.{cjs,cts,css,html,js,json,jsx,md,mjs,mts,ts,tsx,yaml,yml}\"",
     "lint": "pnpm run --recursive --no-sort --stream lint",
     "lint-fix": "pnpm run --recursive --no-sort --stream lint-fix",
     "prepare": "husky",
-    "test": "pnpm run --recursive --no-sort --stream test",
-    "typecheck": "pnpm run --recursive --no-sort --stream typecheck"
+    "test": "vitest run",
+    "typecheck": "pnpm run typecheck:vite && pnpm run --recursive --no-sort --stream typecheck",
+    "typecheck:vite": "tsc --project tsconfig.vite.json --noEmit --incremental false --composite false"
   },
   "engines": {
     "node": ">=26"
   },
   "devDependencies": {
+    "@easy-config/tsconfigs": "workspace:^",
     "@typescript/native": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
     "husky": "catalog:",
     "lint-staged": "catalog:",
     "prettier": "catalog:",
-    "typescript": "catalog:"
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

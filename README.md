@@ -102,6 +102,11 @@ pnpm run format         # Format all files
 pnpm run clean          # Clean build outputs
 ```
 
+Run `pnpm test --coverage` to generate `coverage/index.html` for all libraries and the webapp,
+including libraries without tests. Use `pnpm test --project @easy-lib/hooks` to select one
+Vitest project. For a package-only report, run `pnpm --filter @easy-lib/hooks test --coverage`
+and open `packages/hooks/coverage/index.html`.
+
 ## License
 
 [MIT](LICENSE)
