@@ -30,7 +30,8 @@ system and require prior human approval. Only humans may run `Human only` comman
 | `pnpm run lint`                               | Run ESLint across the workspace, plus Stylelint for the webapp's CSS            | Safe         |
 | `pnpm run lint-fix`                           | Apply ESLint and Stylelint autofixes                                            | Safe         |
 | `pnpm run format`                             | Format all files with Prettier                                                  | Safe         |
-| `pnpm run test`                               | Run every Vitest suite once; CI runs `pnpm run test --coverage`                 | Safe         |
+| `pnpm run test`                               | Run every Vitest suite once                                                     | Safe         |
+| `pnpm run test --project <package>`           | Run tests for one Vitest project by package name, e.g. `@easy-lib/utils`        | Safe         |
 | `pnpm run clean`                              | Delete generated output (`lib/`, `dist/`, `coverage/`, `*.tsbuildinfo`)         | Safe         |
 | `pnpm --filter <package> run dev`             | Long-running: watch-build a library where defined, or run the webapp dev server | Human only   |
 | `pnpm --filter @easy-proj/webapp run preview` | Serve the built webapp from `dist/`; long-running                               | Human only   |

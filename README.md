@@ -91,21 +91,17 @@ by any AI agent tool supporting custom skills.
 Requires Node.js ≥ 26 and [pnpm](https://pnpm.io).
 
 ```sh
-pnpm install            # Install dependencies
-pnpm run build          # Build all packages
-pnpm run build-libs     # Build only library packages
-pnpm run test           # Run all tests
-pnpm run lint           # Run all linters
-pnpm run lint-fix       # Auto-fix lint issues
-pnpm run typecheck      # Typecheck all packages
-pnpm run format         # Format all files
-pnpm run clean          # Clean build outputs
+pnpm install                       # Install dependencies
+pnpm run build                     # Build all packages
+pnpm run build-libs                # Build only library packages
+pnpm run test                      # Run all tests
+pnpm run test --project <package>  # Run tests for one Vitest project by package name, e.g. @easy-lib/utils
+pnpm run lint                      # Run all linters
+pnpm run lint-fix                  # Auto-fix lint issues
+pnpm run typecheck                 # Typecheck all packages
+pnpm run format                    # Format all files
+pnpm run clean                     # Clean build outputs
 ```
-
-Run `pnpm test --coverage` to generate `coverage/index.html` for all libraries and the webapp,
-including libraries without tests. Use `pnpm test --project @easy-lib/hooks` to select one
-Vitest project. For a package-only report, run `pnpm --filter @easy-lib/hooks test --coverage`
-and open `packages/hooks/coverage/index.html`.
 
 ## License
 
