@@ -1,27 +1,26 @@
 import type { Integer } from '@easy-lib/types';
 import { useCallback, useEffect, useRef } from 'react';
 import { useForceUpdate } from './useForceUpdate.js';
-import { useInterval } from './useInterval.js';
 
 /**
- * @param countdown The unit is `second`. If the parameter `countdown` is less than `0`, will stop the countdown.
+ * @param countdown Seconds to count down. Zero or a negative value stops and resets the countdown.
  */
 export type SetCountdown = (countdown: number) => void;
 
+/** Returns the remaining seconds rounded up and a function to start, restart, or stop the countdown. */
 export function useCountdown(): [Integer, SetCountdown] {
+  const intervalIdRef = useRef<number>(undefined);
   const targetTimeRef = useRef(0);
   const remainTimeRef = useRef(0);
 
   const forceUpdate = useForceUpdate();
-  const { clearInterval, setInterval } = useInterval();
 
   const setCountdown = useCallback(
     (countdown: number) => {
       // Stop the countdown
-      clearInterval();
+      window.clearInterval(intervalIdRef.current);
 
       if (countdown <= 0) {
-        // Forcely update if need
         if (remainTimeRef.current !== 0) {
           remainTimeRef.current = 0;
           forceUpdate();
@@ -35,26 +34,23 @@ export function useCountdown(): [Integer, SetCountdown] {
           forceUpdate();
         }
 
-        setInterval(() => {
+        intervalIdRef.current = window.setInterval(() => {
           const newRemainTime = Math.max(0, Math.ceil(targetTimeRef.current - Date.now() / 1000));
           if (newRemainTime !== remainTimeRef.current) {
             remainTimeRef.current = newRemainTime;
             forceUpdate();
           }
 
-          if (remainTimeRef.current === 0) clearInterval();
+          if (remainTimeRef.current === 0) window.clearInterval(intervalIdRef.current);
         }, 50);
       }
     },
-    [clearInterval, forceUpdate, setInterval],
+    [forceUpdate],
   );
 
-  // Cleanup function.
   useEffect(() => {
-    // Here runs only when this component did unmount. Clear the interval timer if it exists.
-    return clearInterval;
-    // useSimpleInterval ensures this will never change, but `react-hooks/exhaustive-deps` doesn't know that.
-  }, [clearInterval]);
+    return () => window.clearInterval(intervalIdRef.current);
+  }, []);
 
   return [remainTimeRef.current, setCountdown];
 }
