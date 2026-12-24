@@ -1,5 +1,4 @@
-# $profile.CurrentUserAllHosts      %UserProfile%\Documents\PowerShell\profile.ps1
-# $profile.AllUsersAllHosts         C:\Program Files\PowerShell\7\profile.ps1
+# Copy this file to $PROFILE.CurrentUserAllHosts (%USERPROFILE%\Documents\PowerShell\profile.ps1).
 
 using namespace System.Management.Automation
 using namespace System.Management.Automation.Language

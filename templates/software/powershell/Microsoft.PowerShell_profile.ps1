@@ -1,5 +1,4 @@
-# $profile.CurrentUserCurrentHost   %UserProfile%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1
-# $profile.AllUsersCurrentHost      C:\Program Files\PowerShell\7\Microsoft.PowerShell_profile.ps1
+# Copy this file to $PROFILE.CurrentUserCurrentHost (%USERPROFILE%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1).
 
 [Console]::InputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
