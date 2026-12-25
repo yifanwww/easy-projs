@@ -25,6 +25,11 @@ task, ask what they want to do.
 
 ## Shared operating rules
 
+- For review-only requests, report findings and proposed changes. Modify files when the
+  requested scope includes implementation or maintenance.
+- When reviewing a rule, compare its authoritative documentation, summaries, implementation
+  and automated checks. Report discrepancies and distinguish intended policy from enforced
+  behavior.
 - Read the project's `AGENTS.md` and the docs relevant to the task. Inspect source and validation
   configuration before making claims about current behavior or enforcement.
 - Follow the repository's established layout, conventions, and commands. Update the document
