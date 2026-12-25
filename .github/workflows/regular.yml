@@ -22,7 +22,6 @@ jobs:
         with:
           node-version: 26
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
 
       - run: pnpm install
       - run: pnpm run build
@@ -40,7 +39,6 @@ jobs:
         with:
           node-version: 26
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
 
       - run: pnpm install
       - run: pnpm run build-libs
@@ -58,7 +56,6 @@ jobs:
         with:
           node-version: 26
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
 
       - run: pnpm install
       - run: pnpm run build-libs

@@ -6,12 +6,13 @@ libraries to make starting and maintaining projects easier.
 ## Repository Structure
 
 The workspace is managed with [pnpm workspaces](https://pnpm.io/workspaces) and is organized into
-five top-level sections:
+six top-level sections:
 
 ```
 configs/    — Shared tooling configurations (ESLint, TypeScript, Stylelint)
 packages/   — Reusable libraries under the @easy-lib scope
 projects/   — Standalone applications and internal tooling
+scripts/    — Repository checks
 skills/     — Reusable agent skill workflows
 templates/  — Reference configuration files for servers and workstations
 ```
@@ -85,6 +86,7 @@ by any AI agent tool supporting custom skills.
 | [`/github-issue`](skills/github-issue/SKILL.md)                       | Create and manage GitHub issues with the `gh` CLI            |
 | [`/github-pr`](skills/github-pr/SKILL.md)                             | Create and manage GitHub pull requests with the `gh` CLI     |
 | [`/git-conventional-commit`](skills/git-conventional-commit/SKILL.md) | Write subject-only Conventional Commit messages              |
+| [`/mysql-database-design`](skills/mysql-database-design/SKILL.md)     | Write and maintain MySQL schemas, migrations, and queries    |
 
 ## Development
 
@@ -94,6 +96,7 @@ Requires Node.js ≥ 26 and [pnpm](https://pnpm.io).
 pnpm install                       # Install dependencies
 pnpm run build                     # Build all packages
 pnpm run build-libs                # Build only library packages
+pnpm run check:docs                # Check Markdown and the workspace and skill indexes
 pnpm run test                      # Run all tests
 pnpm run test --project <package>  # Run tests for one Vitest project by package name, e.g. @easy-lib/utils
 pnpm run lint                      # Run all linters
