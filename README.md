@@ -77,14 +77,13 @@ The `templates/` folder holds reference configuration files that are copied onto
 The `skills/` folder contains reusable agent skill workflows — slash commands that can be invoked
 by any AI agent tool supporting custom skills.
 
-| Skill                                                                 | Description                                                       |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| [`/openai-harness`](skills/openai-harness/SKILL.md)                   | Set up or repair the harness, maintain docs, run a tracked change |
-| [`/repo-harness`](skills/repo-harness/SKILL.md)                       | Maintain repository docs, assess quality, and improve checks      |
-| [`/draft-reference`](skills/draft-reference/SKILL.md)                 | Write reference docs describing external resources as-is          |
-| [`/github-issue`](skills/github-issue/SKILL.md)                       | Create and manage GitHub issues with the `gh` CLI                 |
-| [`/github-pr`](skills/github-pr/SKILL.md)                             | Create and manage GitHub pull requests with the `gh` CLI          |
-| [`/git-conventional-commit`](skills/git-conventional-commit/SKILL.md) | Write subject-only Conventional Commit messages                   |
+| Skill                                                                 | Description                                                  |
+| --------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [`/repo-harness`](skills/repo-harness/SKILL.md)                       | Maintain repository docs, assess quality, and improve checks |
+| [`/draft-reference`](skills/draft-reference/SKILL.md)                 | Write reference docs describing external resources as-is     |
+| [`/github-issue`](skills/github-issue/SKILL.md)                       | Create and manage GitHub issues with the `gh` CLI            |
+| [`/github-pr`](skills/github-pr/SKILL.md)                             | Create and manage GitHub pull requests with the `gh` CLI     |
+| [`/git-conventional-commit`](skills/git-conventional-commit/SKILL.md) | Write subject-only Conventional Commit messages              |
 
 ## Development
 
