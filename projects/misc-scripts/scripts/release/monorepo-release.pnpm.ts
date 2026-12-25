@@ -23,7 +23,7 @@ function getNpmTag(prerelease: readonly (string | number)[] | null): string {
   }
 }
 
-function isPublishable(packageName: string) {
+function isPublishable(packageName: string, version: string) {
   const slug = packageName.split('/')[1];
   if (!slug) return false;
 
@@ -31,10 +31,17 @@ function isPublishable(packageName: string) {
   if (!existsSync(manifestPath)) return false;
 
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  return manifest.name === packageName && manifest.private !== true;
+  if (manifest.name !== packageName || manifest.private === true) return false;
+
+  if (version !== manifest.version) {
+    throw new Error(
+      `Tag version "${version}" does not match ${packageName} package.json version "${String(manifest.version)}"`,
+    );
+  }
+  return true;
 }
 
-function release(): void {
+function release() {
   // This environment variable is injected in Github Actions
   //
   // ```yml
@@ -45,11 +52,15 @@ function release(): void {
   const tag = process.env.GITHUB_REF_NAME;
   if (!tag) return;
 
-  // The tag name format is: `{package_name}_{version}`
+  // The tag name format is: `{package_name}_v{version}`
   // for example: @scope/name_v0.0.0, @scope/name_v0.0.0-alpha.1
-  const [packageName, version] = tag.split('_');
+  const match = /^(@[^/_]+\/[^/_]+)_v(\d[^_]*)$/.exec(tag);
+  if (!match || !semver.valid(match[2])) {
+    throw new Error(`Invalid release tag "${tag}". Expected @scope/name_v{version}`);
+  }
+  const [, packageName, version] = match;
 
-  if (!isPublishable(packageName)) return;
+  if (!isPublishable(packageName, version)) return;
 
   const prerelease = semver.prerelease(version);
   const npmTag = getNpmTag(prerelease);

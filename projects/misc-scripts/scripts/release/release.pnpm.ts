@@ -1,4 +1,5 @@
 import child from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import semver from 'semver';
 
 function getNpmTag(prerelease: readonly (string | number)[] | null): string {
@@ -19,7 +20,7 @@ function getNpmTag(prerelease: readonly (string | number)[] | null): string {
   }
 }
 
-function release(): void {
+function release() {
   // This environment variable is injected in Github Actions
   //
   // ```yml
@@ -27,10 +28,16 @@ function release(): void {
   //   env:
   //     GITHUB_REF_NAME: ${{ github.ref_name }}
   // ```
-  const version = process.env.GITHUB_REF_NAME;
-  if (!version) return;
+  const tag = process.env.GITHUB_REF_NAME;
+  if (!tag) return;
 
-  const prerelease = semver.prerelease(version);
+  // The tag name format is: `v{version}`
+  const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+  if (!tag.startsWith('v') || !semver.valid(tag) || tag.slice(1) !== manifest.version) {
+    throw new Error(`Tag "${tag}" does not match package.json version "${String(manifest.version)}"`);
+  }
+
+  const prerelease = semver.prerelease(tag);
   const npmTag = getNpmTag(prerelease);
 
   const cmd = `pnpm publish --tag ${npmTag} --access public --no-git-checks`;
