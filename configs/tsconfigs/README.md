@@ -1,54 +1,53 @@
 # @easy-config/tsconfigs
 
-Typescript configurations for easy-projs.
+Shared TypeScript configurations for easy-projs.
 
 ## Usage
 
-Your typescript configurations can be extended from this package.
-
-Then you need to specify the following options if need
-
-- `compilerOptions`
-  - `baseUrl` (if you have path aliases setup)
-  - `outDir`
-  - `rootDir`
-- `include`
-- `exclude`
-
-For example:
+Extend a preset in your project's `tsconfig.json`. This example type-checks a React library
+that uses `nodenext` module resolution.
 
 ```json
 {
   "extends": "@easy-config/tsconfigs/tsconfig.react.json",
   "compilerOptions": {
-    "rootDir": "..."
+    "rootDir": "src"
   },
-  "include": [],
-  "exclude": []
+  "include": ["src/**/*"]
 }
 ```
 
-## Available configurations
+## Presets
 
-Configurations for type checking only, which set `noEmit`:
+Type-checking presets set `noEmit` to `true`. Declaration presets emit only `.d.ts` files.
 
-| Configuration                 | Target                                  |
-| ----------------------------- | --------------------------------------- |
-| `tsconfig.browser.json`       | Browser libraries                       |
-| `tsconfig.node.json`          | Node.js libraries                       |
-| `tsconfig.node-native.json`   | Node.js type stripping, nothing emitted |
-| `tsconfig.react.json`         | React libraries using `nodenext`        |
-| `tsconfig.react-bundler.json` | React projects built by a bundler       |
-| `tsconfig.vite.json`          | Vite configuration files                |
+| Project               | Type checking                 | Declarations                        |
+| --------------------- | ----------------------------- | ----------------------------------- |
+| Browser library       | `tsconfig.browser.json`       | `tsconfig.browser.types.json`       |
+| Node.js library       | `tsconfig.node.json`          | `tsconfig.node.types.json`          |
+| React with `nodenext` | `tsconfig.react.json`         | `tsconfig.react.types.json`         |
+| React with `bundler`  | `tsconfig.react-bundler.json` | `tsconfig.react-bundler.types.json` |
 
-Configurations for declaration builds, which emit `.d.ts` files only:
+For React projects, choose `nodenext` if Node.js resolves your imports. Choose `bundler` if
+a tool like Vite resolves them, including relative imports without file extensions.
 
-| Configuration                       | Target             |
-| ----------------------------------- | ------------------ |
-| `tsconfig.browser.types.json`       | Browser libraries  |
-| `tsconfig.node.types.json`          | Node.js libraries  |
-| `tsconfig.react.types.json`         | React libraries    |
-| `tsconfig.react-bundler.types.json` | React applications |
+To build JavaScript with `tsc`, extend the corresponding `*.base.json` preset, such as
+`@easy-config/tsconfigs/tsconfig.react.base.json`, and set `rootDir` and `outDir` in your build config.
 
-Every family also exposes a `*.base.json` file with its shared options; library builds extend those
-directly, for example `@easy-config/tsconfigs/tsconfig.react.base.json`.
+For scripts that Node.js runs directly with type stripping, use `tsconfig.node-native.json`.
+It checks for erasable TypeScript syntax and sets `noEmit` to `true`.
+
+## Vite and Vitest
+
+Use a separate `tsconfig.vite.json` for Vite or Vitest configuration files so they can use
+`bundler` module resolution independently of your source code.
+
+```json
+{
+  "extends": "@easy-config/tsconfigs/tsconfig.vite.json",
+  "include": ["vite.config.ts", "vitest.config.ts"]
+}
+```
+
+The preset enables `composite`, so you can add `"references": [{ "path": "./tsconfig.vite.json" }]`
+to your project's `tsconfig.json`.

@@ -101,7 +101,8 @@ pnpm run test                      # Run all tests
 pnpm run test --project <package>  # Run tests for one Vitest project by package name, e.g. @easy-lib/utils
 pnpm run lint                      # Run all linters
 pnpm run lint-fix                  # Auto-fix lint issues
-pnpm run typecheck                 # Typecheck all packages
+pnpm run typecheck                 # Type-check the root Vitest config and all workspace packages
+pnpm run typecheck:vite            # Type-check only the root Vitest config
 pnpm run format                    # Format all files
 pnpm run clean                     # Clean build outputs
 ```

@@ -28,7 +28,8 @@ system and require prior human approval. Only humans may run `Human only` comman
 | `pnpm run build-libs`                         | Build only `@easy-lib/*`, which the lint and test CI jobs need first            | Safe         |
 | `pnpm run check`                              | Run repository checks (currently only `check:docs`)                             | Safe         |
 | `pnpm run check:docs`                         | Check Markdown links, headings, pnpm examples, and README indexes               | Safe         |
-| `pnpm run typecheck`                          | Type-check every package without writing files                                  | Safe         |
+| `pnpm run typecheck`                          | Type-check the root Vitest config and all packages without writing files        | Safe         |
+| `pnpm run typecheck:vite`                     | Type-check only the root Vitest config without writing files                    | Safe         |
 | `pnpm run lint`                               | Run ESLint across the workspace, plus Stylelint for the webapp's CSS            | Safe         |
 | `pnpm run lint-fix`                           | Apply ESLint and Stylelint autofixes                                            | Safe         |
 | `pnpm run format`                             | Format all files with Prettier                                                  | Safe         |
