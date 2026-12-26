@@ -18,6 +18,7 @@
   "scripts": {
     "build": "pnpm run --recursive --stream build",
     "build-libs": "pnpm run --filter @easy-lib/* --stream build",
+    "check": "pnpm run check:docs",
     "check:docs": "node scripts/check-docs.mjs",
     "clean": "rimraf coverage && pnpm run --recursive --no-sort clean",
     "format": "prettier --write \"**/*.{cjs,cts,css,html,js,json,jsx,md,mjs,mts,ts,tsx,yaml,yml}\"",

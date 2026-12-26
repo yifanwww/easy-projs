@@ -96,6 +96,7 @@ Requires Node.js ≥ 26 and [pnpm](https://pnpm.io).
 pnpm install                       # Install dependencies
 pnpm run build                     # Build all packages
 pnpm run build-libs                # Build only library packages
+pnpm run check                     # Run repository checks (currently only check:docs)
 pnpm run check:docs                # Check Markdown and the workspace and skill indexes
 pnpm run test                      # Run all tests
 pnpm run test --project <package>  # Run tests for one Vitest project by package name, e.g. @easy-lib/utils
