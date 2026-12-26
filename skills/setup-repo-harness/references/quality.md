@@ -14,8 +14,14 @@ responsibilities. Separate tables can help clarify the distinction. Reuse a cohe
 layout.
 
 For a focused reassessment, inspect the affected areas and preserve unrelated assessments and
-their dates. For a repository-wide assessment, account for every identified domain and layer,
-including areas that cannot yet be assessed. State the scope and assessment date accurately.
+their dates. For a repository-wide assessment, account for every identified domain and layer
+in scope. State the scope and assessment date accurately.
+
+When only intent exists, defer a new implementation scorecard unless requested. If an existing
+scorecard includes planned work, mark it unassessed and link to its design. For a partially
+implemented module, state which behavior the grade covers. Evaluate gaps against requirements
+that apply today. A planned second adapter earns no credit for coverage and its absence alone
+does not lower the grade of the first.
 
 ## Apply a consistent rubric
 

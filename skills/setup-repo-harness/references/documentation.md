@@ -9,27 +9,29 @@ a contributor guide can do the same job. Link to it from the agent map when usef
 - Use real files to show where a contributor should update an existing topic and when to
   start a new guide. Preserve local naming, heading, and linking conventions. Where absent,
   use the [default layout](setup.md#select-the-documentation-set) and relative Markdown links.
-- Explain the pattern behind the chosen layout so it applies to the next topic. For example,
-  a project using the defaults can put cross-cutting engineering guidance in
-  `docs/<TOPIC>.md`, keep the system overview in `ARCHITECTURE.md`, and put detailed
-  subsystem explanations in `docs/<subsystem>/`. Show how to add a task-based pointer to
-  the **File** and **When to Read** table. Link only to guides that exist.
+- Show how to follow one path from the agent map through the system overview to a local
+  topic. Explain [when to split a section into a guide](architecture.md#choose-the-scope)
+  and where to link it. Add a **File** and **When to Read** entry for a new starting point.
+  Link only to guides that exist.
+- Teach contributors how to [refine a design](architecture.md#refine-the-same-guide) as
+  evidence arrives. Use a local example to show how to introduce an unbuilt component,
+  distinguish its intent from existing behavior, and update its guide after partial delivery.
 - Record applicable writing, diagram, evidence, and maintenance conventions below in the
   project's own terms. Include how to check links and examples after a move. Omit the
   catalog of unused document types and any instructions specific to running setup.
 
 ## Choose the owner
 
-| Document                | Question it answers                                     | Appropriate content                                                                          |
-| ----------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| README                  | What is this and how do I use or develop it?            | Introduction, setup, commands, delivery pointers                                             |
-| AGENTS                  | Where should a contributor look and what rules apply?   | Repository map, essential constraints, action-oriented doc pointers                          |
-| Architecture            | What are the major parts and how do they work together? | System context, components, dependencies, boundaries, state/runtime ownership, key rationale |
-| Current subsystem guide | How does this subsystem work today?                     | Detailed internal model, important flows and invariants, implementation entry points         |
-| Engineering guide       | What conventions and guarantees must changes preserve?  | Applicable rules, rationale, enforcement, practical limits                                   |
-| Testing guide           | How do I test a change, and what do the checks prove?   | Test environments and placement, conventions, commands, prerequisites and evidence limits    |
-| Quality scorecard       | Where does quality stand and what needs attention?      | Grading rubric, current domain/layer grades, concise rationale, priority improvements        |
-| Debt tracker            | What unresolved work needs follow-up?                   | Concrete gaps, impact, and actionable follow-up                                              |
+| Document                  | Question it answers                                    | Appropriate content                                                                       |
+| ------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| README                    | What is this and how do I use or develop it?           | Introduction, setup, commands, delivery pointers                                          |
+| AGENTS                    | Where should a contributor look and what rules apply?  | Repository map, essential constraints, action-oriented doc pointers                       |
+| System architecture       | Why is the system organized this way?                  | External constraints, shared decisions, major relationships, links to local guides        |
+| Module or component guide | What must this part achieve and how does it work?      | Local intent, decisions, open questions, current flows, invariants, and entry points      |
+| Engineering guide         | What conventions and guarantees must changes preserve? | Applicable rules, rationale, enforcement, practical limits                                |
+| Testing guide             | How do I test a change, and what do the checks prove?  | Test environments and placement, conventions, commands, prerequisites and evidence limits |
+| Quality scorecard         | Where does quality stand and what needs attention?     | Grading rubric, current domain/layer grades, concise rationale, priority improvements     |
+| Debt tracker              | What unresolved work needs follow-up?                  | Concrete gaps, impact, and actionable follow-up                                           |
 
 Update the owner of a fact in place. Other docs should summarize only what helps their reader and
 link to the owner for details. When authorized to repair misplaced content, move it to the owner
@@ -43,23 +45,24 @@ reliability requirements in their engineering owner, quality grades in the score
 coverage work in the debt tracker and past run results in validation records. Link from AGENTS and
 related guides, replacing duplicated testing detail within the authorized scope.
 
-## Architecture and subsystem explanations
+## Explain structure and behavior
 
-Start with the system context and major components. Explain how components communicate, who owns
-runtime resources and authoritative state, what persists, and why important boundaries exist.
-Use representative flows when they clarify the structure.
+Follow the [architecture guidance](architecture.md) at every scope. Where the structure is
+known, explain how components communicate, who owns runtime resources and authoritative state,
+what persists, and why boundaries exist. Use a representative flow to make the structure
+concrete. Label a proposed flow as such and keep the current path easy to find.
 
 A process diagram alone does not describe the whole architecture. In an Electron client, for
 example, explain both main/preload/renderer boundaries and the product subsystems within main and
 renderer. Distinguish shared infrastructure from independently owned runtimes.
 
 Keep directory listings and class names subordinate to this explanation. Link to source entry
-points to help navigation. Keep detailed algorithms, settings defaults, and timing values in
+points as they become available. Keep detailed algorithms, settings defaults, and timing values in
 the relevant subsystem guide. Build instructions belong with development guidance. Architecture
 can explain build constraints that affect the system structure.
 
-Document user-facing behavior in the README or the relevant guide. Describe what users can do,
-what they should observe, and how they can recover from errors.
+Keep usage instructions in the README or relevant guide accurate for the available system.
+Describe what users can do, what they should observe, and how they can recover from errors.
 
 ## Quality scorecards
 
@@ -85,8 +88,8 @@ visually. Match the diagram to the relationship.
 Use tables for lookup/comparison, prose for rationale, numbered lists for short sequences, and code
 blocks for signatures or examples. A diagram should express a meaningful relationship, use named
 project concepts, be understandable with its nearby explanation, and avoid volatile implementation
-detail. Check that labels and arrows agree with the actual design. Diagrams need the same factual
-maintenance as prose.
+detail. Label a diagram showing an intended design. For mixed diagrams, distinguish planned
+elements and connections with labels or a legend. Update diagrams alongside the prose.
 
 ## Evidence and maintenance
 
@@ -96,11 +99,12 @@ guarantees, and known gaps. Routine verification does not need a narrated inspec
 
 Keep evidence with the claim or decision it supports, using the form appropriate to the document.
 
-| Document           | Evidence to include                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------- |
-| Current guides     | Supporting links, relevant versions, and concise limitations or assumptions affecting current claims |
-| Quality scorecards | Assessment date, concise grade rationale, relevant limits, and useful supporting links               |
-| Validation records | Date, applicable version/revision, method or commands, results, and limits of what is proven         |
+| Document                    | Evidence to include                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Design intent and decisions | Source of constraints, reasons for choices, assumptions, and observations that could change a proposal |
+| Current guides              | Supporting links, relevant versions, and concise limitations or assumptions affecting current claims   |
+| Quality scorecards          | Assessment date, concise grade rationale, relevant limits, and useful supporting links                 |
+| Validation records          | Date, applicable version/revision, method or commands, results, and limits of what is proven           |
 
 State the limits of the available evidence. Distinguish observations from prototypes, automated
 checks, and human testing. Include versions or environment details when they affect the claim.

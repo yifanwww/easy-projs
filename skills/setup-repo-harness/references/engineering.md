@@ -1,11 +1,31 @@
 # Enforcement, feedback, and maintenance
 
-During setup, trace each important constraint to a check, a review decision, or a known gap.
-Leave the project-specific rationale and exceptions with the rule and the validation procedure
-in the testing guide. Apply the requested scope to any changes.
+During setup, distinguish what needs to be learned from what the project has decided to
+enforce. Leave the project-specific rationale and exceptions with the rule and the validation
+procedure in the testing guide. Apply the requested scope to any changes.
+
+## Match evidence to the design question
+
+Before implementation, check proposed boundaries against known contracts, existing behavior,
+and representative scenarios. Explain what remains uncertain. If the answer depends on a
+working result, give contributors a way to get that feedback during authorized work.
+
+For example, a shared integration layer can raise several different questions.
+
+| Question                                              | Useful evidence                                                            | What to do with the result                               |
+| ----------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Can two adapters share a completion model?            | Observe the caller when each adapter accepts, finishes, or fails a request | Refine the proposal in the module guide                  |
+| Does the core respect the chosen dependency boundary? | Check imports against the allowed dependencies                             | Enforce the boundary once it applies                     |
+| Does the interaction make pending work clear?         | Show the running flow to a user and observe how they interpret it          | Revisit the interaction and record remaining uncertainty |
+
+Keep proposed checks distinct from runnable commands. A passing prototype can inform a
+decision while production behavior remains unverified. Carry findings into the
+[owning guide](architecture.md#refine-the-same-guide). Avoid freezing a tentative interface
+into a repository-wide rule.
 
 ## Turn principles into useful checks
 
+Trace each applicable requirement to a check, a review decision, or a known gap.
 Consider domain dependencies, process boundaries, contracts, persistence, lifecycle, diagnostics,
 and shared UI conventions. Start with the architecture and existing enforcement. Extend the
 established checks before introducing a second enforcement system.
@@ -128,17 +148,25 @@ debt tracker instead of silently expanding the task.
 
 ## Reconcile drift
 
-Examine the affected knowledge and its implementation together. For an audit, report the
-proposed repairs and outstanding work without modifying anything.
+Compare the owning guide and its parent summaries with applicable decisions, source,
+configuration, and validation evidence. Work at the level of individual claims.
+A single module may have a binding boundary, a working adapter, and a proposed second adapter.
+For an audit, report findings and proposed repairs without modifying anything.
 
-1. Compare current docs with owning source/configuration and available validation evidence.
-2. Check duplicated claims, current-versus-proposed behavior, links, index membership, statuses,
-   and supersession pointers. Include commands and version claims that commonly drift.
-3. Repair the affected documents using [documentation guidance](documentation.md). Remove obsolete
-   advice after checking its references and purpose.
-4. Record concrete unresolved follow-up in the existing debt tracker. When findings change an
-   existing quality assessment, reassess affected grades using the [quality guidance](quality.md).
-5. Validate the changed artifacts and report the remaining limitations.
+| Finding                                                                               | Response within scope                                                                                                       |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| A claim about current behavior contradicts source, configuration, or observed results | Correct the claim and affected summaries, or mark the uncertainty if the evidence conflicts.                                |
+| Implementation violates an applicable requirement or decision                         | Preserve the rule, describe the discrepancy, and identify the needed correction or decision.                                |
+| A clearly planned component has no code yet                                           | Preserve its intent. Absence alone establishes neither drift nor debt.                                                      |
+| Only part of a design works                                                           | Identify the supported cases, remaining intent, and evidence limits. Check diagrams and parent summaries for overstatement. |
+| A result disproves an assumption                                                      | Revise the proposal and explain the finding. Retain the underlying goal and flag any affected decisions.                    |
+| The authority of a statement is unclear                                               | Check its source and related decisions. Surface unresolved ambiguity before changing its meaning.                           |
+
+Check duplicated claims, links, indexes, statuses, supersession pointers, commands, and versions using the
+[documentation guidance](documentation.md). Remove obsolete advice after checking its purpose.
+Record concrete unresolved defects or enforcement gaps in the existing debt tracker. When
+findings change an existing assessment, reassess affected grades using the
+[quality guidance](quality.md). Validate the changed artifacts and report remaining limitations.
 
 For a requested recurring review, clarify the target, cadence, evidence, and permitted actions.
 Scheduling automation requires explicit authorization.
