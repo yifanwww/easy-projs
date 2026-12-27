@@ -2,51 +2,42 @@ import crypto from 'node:crypto';
 import { describe, expect, it, vitest } from 'vitest';
 import { hashPassword, verifyPassword } from '../password.js';
 
-describe(`Test fn \`${hashPassword.name}\``, () => {
-  it('should return hash password', () => {
-    vitest.spyOn(crypto, 'randomBytes').mockImplementation((size) => {
-      const buffer = Buffer.alloc(size);
-      for (let i = 0; i < size; i++) {
-        buffer.fill(i, i);
-      }
-      return buffer;
-    });
+const password = 'test';
+const salt = '000102030405060708090a0b0c0d0e0f';
+const digest = '816288a51f2a2960cb4228d84f74a8e50a879fe853b06b477c4510e7a7e0c3d6';
+const storedHash = salt + digest;
 
-    expect(hashPassword('test')).toBe(
-      '000102030405060708090a0b0c0d0e0f816288a51f2a2960cb4228d84f74a8e50a879fe853b06b477c4510e7a7e0c3d6',
-    );
+describe(`Test fn \`${hashPassword.name}\``, () => {
+  it('should prepend the salt to the expected digest', () => {
+    vitest.spyOn(crypto, 'randomBytes').mockImplementationOnce(() => Buffer.from(salt, 'hex'));
+
+    expect(hashPassword(password)).toBe(storedHash);
+  });
+
+  it('should use a fresh salt each time the same password is hashed', () => {
+    const first = hashPassword(password);
+    const second = hashPassword(password);
+
+    expect(first.slice(0, salt.length)).not.toBe(second.slice(0, salt.length));
+    expect(verifyPassword(password, first)).toBe(true);
+    expect(verifyPassword(password, second)).toBe(true);
   });
 });
 
 describe(`Test fn \`${verifyPassword.name}\``, () => {
-  it('should return hash password', () => {
-    vitest.spyOn(crypto, 'randomBytes').mockImplementation((size) => {
-      const buffer = Buffer.alloc(size);
-      for (let i = 0; i < size; i++) {
-        buffer.fill(i, i);
-      }
-      return buffer;
-    });
+  it('should accept the correct password for a stored hash', () => {
+    expect(verifyPassword(password, storedHash)).toBe(true);
+  });
 
-    expect(
-      verifyPassword(
-        'test',
-        '000102030405060708090a0b0c0d0e0f816288a51f2a2960cb4228d84f74a8e50a879fe853b06b477c4510e7a7e0c3d6',
-      ),
-    ).toBe(true);
+  it('should reject an incorrect password', () => {
+    expect(verifyPassword('wrong', storedHash)).toBe(false);
+  });
 
-    expect(
-      verifyPassword(
-        'test',
-        '00000000000000000000000000000000816288a51f2a2960cb4228d84f74a8e50a879fe853b06b477c4510e7a7e0c3d6',
-      ),
-    ).toBe(false);
+  it('should reject a modified salt', () => {
+    expect(verifyPassword(password, '0'.repeat(salt.length) + digest)).toBe(false);
+  });
 
-    expect(
-      verifyPassword(
-        'test',
-        '000102030405060708090a0b0c0d0e0f0000000000000000000000000000000000000000000000000000000000000000',
-      ),
-    ).toBe(false);
+  it('should reject a modified digest', () => {
+    expect(verifyPassword(password, salt + '0'.repeat(digest.length))).toBe(false);
   });
 });
