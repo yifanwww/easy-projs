@@ -31,7 +31,6 @@
     "typecheck:vite": "tsc --project tsconfig.vite.json --noEmit --incremental false --composite false"
   },
   "dependencies": {
-    "@easy-lib/apis": "workspace:^",
     "@easy-lib/helpers-class-validator": "workspace:^",
     "@easy-lib/utils": "workspace:^",
     "@nestjs/common": "catalog:",

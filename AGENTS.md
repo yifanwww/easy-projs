@@ -56,7 +56,6 @@ packages/             Reusable libraries (@easy-lib/*)
   hooks/                Custom React hooks
   rc/                   Base React component library
   rc-antd/              React components built on Ant Design
-  apis/                 API utilities
   fetcher/              Fetch abstraction layer
   helpers-antd/         Ant Design helpers
   helpers-class-validator/  class-validator helpers

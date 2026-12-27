@@ -1,8 +1,7 @@
-import type { ApiPagination } from '@easy-lib/apis';
 import { plainToInstance } from 'class-transformer';
 import { Validator } from 'class-validator';
 import { describe, expect, it } from 'vitest';
-import { ApiPaginationQueryDto } from '../ApiPagination.dto.js';
+import { ApiPaginationQueryDto, type ApiPagination } from '../ApiPagination.dto.js';
 import { dtoFactory } from '../dtoFactory.js';
 
 describe(`Test dto class \`${ApiPaginationQueryDto.name}}\``, () => {

@@ -50,7 +50,6 @@ templates/  — Reference configuration files for servers and workstations
 
 | Package                                                                 | Description                                                                          |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`@easy-lib/apis`](packages/apis)                                       | Shared API definitions                                                               |
 | [`@easy-lib/fetcher`](packages/fetcher)                                 | HTTP client / fetcher abstraction                                                    |
 | [`@easy-lib/helpers-antd`](packages/helpers-antd)                       | Helper utilities for Ant Design                                                      |
 | [`@easy-lib/helpers-class-validator`](packages/helpers-class-validator) | Helper utilities for [class-validator](https://github.com/typestack/class-validator) |
