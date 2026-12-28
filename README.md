@@ -103,7 +103,7 @@ pnpm run lint-fix                  # Auto-fix lint issues
 pnpm run typecheck                 # Type-check the root Vitest config and all workspace packages
 pnpm run typecheck:vite            # Type-check only the root Vitest config
 pnpm run format                    # Format all files
-pnpm run clean                     # Clean build outputs
+pnpm run clean                     # Remove build outputs, coverage, and Vite/Vitest caches and temp files
 ```
 
 ## License

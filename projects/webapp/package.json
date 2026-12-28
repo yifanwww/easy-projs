@@ -17,7 +17,7 @@
   },
   "scripts": {
     "build": "vite build",
-    "clean": "rimraf coverage dist node_modules/.vite",
+    "clean": "rimraf coverage dist node_modules/.vite node_modules/.vite-temp",
     "dev": "cross-env EXPERIMENTAL=true vite dev",
     "format": "prettier --write \"**/*.{cjs,cts,css,html,js,json,jsx,md,mjs,mts,ts,tsx,yaml,yml}\"",
     "lint": "stylelint \"**/*.css\" && eslint .",
