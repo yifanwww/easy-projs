@@ -3,10 +3,6 @@ packages:
   - packages/*
   - projects/*
 
-allowBuilds:
-  '@parcel/watcher': false
-  unrs-resolver: false
-
 catalog:
   '@ant-design/icons': ^6.3.4
   '@nestjs/common': ^12.7.6
@@ -70,6 +66,8 @@ catalog:
 catalogMode: prefer
 
 cleanupUnusedCatalogs: true
+
+engineStrict: true
 
 publicHoistPattern:
   - '*eslint*'
