@@ -11,7 +11,6 @@ interface Ref {
   value: unknown;
 }
 
-// eslint-disable-next-line @typescript-eslint/naming-convention
 function testMultiRerender(Component: React.FunctionComponent<Props>, ref: Ref, rerender: RenderResult['rerender']) {
   rerender(<Component value="2" />);
   expect(ref.value).toBe('1');

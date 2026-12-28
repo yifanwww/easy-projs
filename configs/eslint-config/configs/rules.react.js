@@ -21,9 +21,6 @@ export default defineConfig([
       },
     },
     rules: {
-      // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-boolean-value.md
-      'react/jsx-boolean-value': ['error', 'never', { always: [] }],
-
       // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-no-bind.md
       'react/jsx-no-bind': [
         'error',
@@ -33,15 +30,6 @@ export default defineConfig([
           allowFunctions: false,
           allowBind: false,
           ignoreDOMComponents: true,
-        },
-      ],
-
-      // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-pascal-case.md
-      'react/jsx-pascal-case': [
-        'error',
-        {
-          allowAllCaps: true,
-          ignore: [],
         },
       ],
 
@@ -80,9 +68,6 @@ export default defineConfig([
 
       // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-unstable-nested-components.md
       'react/no-unstable-nested-components': 'error',
-
-      // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-namespace.md
-      'react/no-namespace': 'error',
 
       // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-invalid-html-attribute.md
       'react/no-invalid-html-attribute': 'error',

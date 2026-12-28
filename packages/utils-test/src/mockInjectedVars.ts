@@ -1,5 +1,4 @@
 interface InjectedVars {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   __EXPERIMENTAL__: boolean;
 }
 

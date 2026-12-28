@@ -254,9 +254,6 @@ catalogs:
     eslint:
       specifier: ^9.39.5
       version: 9.39.5
-    eslint-config-prettier:
-      specifier: ^10.2.0
-      version: 10.2.0
     eslint-plugin-react:
       specifier: ^7.37.5
       version: 7.37.5
@@ -388,9 +385,6 @@ importers:
 
   configs/eslint-config:
     dependencies:
-      eslint-config-prettier:
-        specifier: 'catalog:'
-        version: 10.2.0(eslint@9.39.5(supports-color@11.0.0))
       eslint-plugin-react:
         specifier: 'catalog:'
         version: 7.37.5(eslint@9.39.5(supports-color@11.0.0))
@@ -2768,12 +2762,6 @@ packages:
   escape-string-regexp@4.0.0:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
-
-  eslint-config-prettier@10.2.0:
-    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
-    hasBin: true
-    peerDependencies:
-      eslint: '>=7.0.0'
 
   eslint-plugin-react-hooks@7.1.1:
     resolution: {integrity: sha512-f2I7Gw6JbvCexzIInuSbZpfdQ44D7iqdWX01FKLvrPgqxoE7oMj8clOfto8U6vYiz4yd5oKu39rRSVOe1zRu0g==}
@@ -6158,10 +6146,6 @@ snapshots:
   escape-html@1.0.3: {}
 
   escape-string-regexp@4.0.0: {}
-
-  eslint-config-prettier@10.2.0(eslint@9.39.5(supports-color@11.0.0)):
-    dependencies:
-      eslint: 9.39.5(supports-color@11.0.0)
 
   eslint-plugin-react-hooks@7.1.1(eslint@9.39.5(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:

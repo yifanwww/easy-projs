@@ -1,6 +1,5 @@
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
-import { BASIC_NAMING } from './naming.js';
 
 export default defineConfig([
   {
@@ -17,9 +16,6 @@ export default defineConfig([
 
       // https://typescript-eslint.io/rules/default-param-last
       '@typescript-eslint/default-param-last': 'error',
-
-      // https://typescript-eslint.io/rules/naming-convention
-      '@typescript-eslint/naming-convention': BASIC_NAMING,
 
       // https://typescript-eslint.io/rules/no-empty-object-type
       '@typescript-eslint/no-empty-object-type': ['error', { allowInterfaces: 'with-single-extends' }],
@@ -41,14 +37,6 @@ export default defineConfig([
         'error',
         { allowAny: false, allowBoolean: true, allowNullish: true, allowNumber: true, allowRegExp: true },
       ],
-    },
-  },
-  {
-    name: 'easy-config-eslint/rules-typescript-dts',
-    files: ['**/*.d.ts'],
-    rules: {
-      // https://typescript-eslint.io/rules/naming-convention
-      '@typescript-eslint/naming-convention': 'off',
     },
   },
 ]);

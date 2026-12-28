@@ -31,7 +31,6 @@ catalog:
   dayjs: ^1.11.23
   es-toolkit: ^1.54.0
   eslint: ^9.39.5
-  eslint-config-prettier: ^10.2.0
   eslint-plugin-react: ^7.37.5
   eslint-plugin-react-hooks: ^7.1.1
   express: ^5.3.0
