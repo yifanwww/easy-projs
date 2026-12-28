@@ -101,9 +101,12 @@ pnpm run test --project <package>  # Run tests for one Vitest project by package
 pnpm run lint                      # Run all linters
 pnpm run lint-fix                  # Auto-fix lint issues
 pnpm run typecheck                 # Type-check the root Vitest config and all workspace packages
-pnpm run typecheck:vite            # Type-check only the root Vitest config
+pnpm run typecheck:root            # Type-check only the root Vitest config
+pnpm run typecheck:packages        # Type-check only workspace packages
 pnpm run format                    # Format all files
 pnpm run clean                     # Remove build outputs, coverage, and Vite/Vitest caches and temp files
+pnpm run clean:root                # Remove coverage and Vite/Vitest caches and temp files at the repo root
+pnpm run clean:packages            # Run each workspace package's clean script where defined
 ```
 
 ## License

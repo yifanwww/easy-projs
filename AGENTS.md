@@ -29,13 +29,16 @@ system and require prior human approval. Only humans may run `Human only` comman
 | `pnpm run check`                              | Run repository checks (currently only `check:docs`)                             | Safe         |
 | `pnpm run check:docs`                         | Check Markdown links, headings, pnpm examples, and README indexes               | Safe         |
 | `pnpm run typecheck`                          | Type-check the root Vitest config and all packages without writing files        | Safe         |
-| `pnpm run typecheck:vite`                     | Type-check only the root Vitest config without writing files                    | Safe         |
+| `pnpm run typecheck:root`                     | Type-check only the root Vitest config without writing files                    | Safe         |
+| `pnpm run typecheck:packages`                 | Type-check only workspace packages without writing files                        | Safe         |
 | `pnpm run lint`                               | Run ESLint across the workspace, plus Stylelint for the webapp's CSS            | Safe         |
 | `pnpm run lint-fix`                           | Apply ESLint and Stylelint autofixes                                            | Safe         |
 | `pnpm run format`                             | Format all files with Prettier                                                  | Safe         |
 | `pnpm run test`                               | Run every Vitest suite once                                                     | Safe         |
 | `pnpm run test --project <package>`           | Run tests for one Vitest project by package name, e.g. `@easy-lib/utils`        | Safe         |
 | `pnpm run clean`                              | Remove build outputs, coverage, and Vite/Vitest caches and temp files           | Safe         |
+| `pnpm run clean:root`                         | Remove coverage and Vite/Vitest caches and temp files at the repo root          | Safe         |
+| `pnpm run clean:packages`                     | Run each workspace package's clean script where defined                         | Safe         |
 | `pnpm --filter <package> run dev`             | Long-running: watch-build a library where defined, or run the webapp dev server | Human only   |
 | `pnpm --filter @easy-proj/webapp run preview` | Serve the built webapp from `dist/`; long-running                               | Human only   |
 
