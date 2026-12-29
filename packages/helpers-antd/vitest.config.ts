@@ -15,8 +15,6 @@ export default defineConfig({
       ],
     },
 
-    // https://vitest.dev/config/mockreset.html
-    mockReset: true,
     // https://vitest.dev/config/restoremocks.html
     restoreMocks: true,
   },
