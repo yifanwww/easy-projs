@@ -40,8 +40,7 @@ Apply these conventions when creating or renaming database objects.
   `utf8mb4_0900_bin`. Use `VARBINARY` for tokens or hashes that must match byte for byte.
 - For InnoDB tables with infrequent deletes, use `` `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT ``
   when the proposed primary key is nonsequential, including composite keys. Preserve required
-  business-key uniqueness with a unique index. For TiDB, choose a primary key based on its write
-  distribution.
+  business-key uniqueness with a unique index.
 - Prefer `BIGINT UNSIGNED` for IDs and unsigned numeric types when negative values are invalid. Use
   `INT` or `DECIMAL` over `FLOAT` or `DOUBLE` when values must be exact. Use `NOT NULL` unless the
   column needs to represent a missing value. Avoid `ENUM`.
